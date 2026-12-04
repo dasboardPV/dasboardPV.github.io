@@ -7136,11 +7136,37 @@ const PV_OPE_MIN_H = 20; // mismas 20 h mínimas que la tabla de desempeño exis
       operador (sí cuentan para repartir los metros del equipo ese día). */
 const PV_APELLIDOS_ENIE = { PENIA:'PEÑA', MUNIOZ:'MUÑOZ', NUNIEZ:'NUÑEZ', IBANIEZ:'IBAÑEZ', ORDONIEZ:'ORDOÑEZ', YANIEZ:'YAÑEZ', CASTANIEDA:'CASTAÑEDA',
   PATINIO:'PATIÑO', ACUNIA:'ACUÑA', PINIA:'PIÑA', CARRENIO:'CARREÑO', LUDENIA:'LUDEÑA', SALDANIA:'SALDAÑA', MONTANIO:'MONTAÑO', CANIARI:'CAÑARI',
-  ZUNIGA:'ZÚÑIGA', BRICENIO:'BRICEÑO', CAMPANIA:'CAMPAÑA', ESPANIA:'ESPAÑA', BANIOS:'BAÑOS', PEQUENIO:'PEQUEÑO', NINIO:'NIÑO', CHINIAS:'CHIÑAS', PENIALOZA:'PEÑALOZA', PENIARANDA:'PEÑARANDA' };
+  ZUNIGA:'ZÚÑIGA', BRICENIO:'BRICEÑO', CAMPANIA:'CAMPAÑA', ESPANIA:'ESPAÑA', BANIOS:'BAÑOS', PEQUENIO:'PEQUEÑO', NINIO:'NIÑO', CHINIAS:'CHIÑAS', PENIALOZA:'PEÑALOZA', PENIARANDA:'PEÑARANDA',
+  AVENDANIO:'AVENDAÑO', BOLANIOS:'BOLAÑOS', CANIAS:'CAÑAS', CASTANION:'CASTAÑÓN', CEDENIO:'CEDEÑO', DUENIAS:'DUEÑAS', MUNIANTE:'MUÑANTE', QUINIONES:'QUIÑONES', QUINIONEZ:'QUIÑONEZ',
+  VINIAS:'VIÑAS', ARANIA:'ARAÑA', CABANIA:'CABAÑA', MONTANIEZ:'MONTAÑEZ', PINIAN:'PIÑAN', PINIERO:'PIÑERO', ONIATE:'OÑATE', MANIUICO:'MAÑUICO', MANIAN:'MAÑAN',
+  NIAUPARI:'ÑAUPARI', NIAHUI:'ÑAHUI', NIIQUE:'ÑIQUE', NIIQUEN:'ÑIQUEN', CANIOTE:'CAÑOTE', CANIZARES:'CAÑIZARES', ANIAZCO:'AÑAZCO' };
+// Reparación de texto dañado por codificación (UTF-8 leído como Windows-1252 / Latin-1 / DOS)
+const PV_MOJIBAKE = [[/Ã‘|Ã\u0091|Ã'/g,'Ñ'],[/Ã±/g,'ñ'],[/Ã\u0081/g,'Á'],[/Ã‰/g,'É'],[/Ã\u008D/g,'Í'],[/Ã“/g,'Ó'],[/Ãš/g,'Ú'],[/Ã¡/g,'á'],[/Ã©/g,'é'],[/Ã­/g,'í'],[/Ã³/g,'ó'],[/Ãº/g,'ú'],[/Ã¼|Ãœ/g,'Ü'],[/¥/g,'Ñ'],[/¤/g,'ñ']];
 const PV_OP_DESCONOCIDO = /^(|-+|\.+|0|NN|N\/?A|S\/?N|SIN DATO|\(SIN DATO\)|NINGUNO|SIN OPERADOR|NO REGISTRA|OPERADOR)$|DESCONOCID/;
+const PV_ENIE_SET = new Set(Object.values(PV_APELLIDOS_ENIE));
+const PV_NOMBRES_TILDE = ['JOSÉ','RAÚL','RAMÓN','MARTÍN','JESÚS','ANDRÉS','NICOLÁS','TOMÁS','JOAQUÍN','HERNÁN','RUBÉN','ÁNGEL','ÓSCAR','CÉSAR','HÉCTOR','VÍCTOR','FÉLIX','EFRAÍN','ELÍAS','MATÍAS','SEBASTIÁN','JULIÁN','DAMIÁN','ADRIÁN','IVÁN','GERMÁN','ROMÁN','SIMÓN','ASUNCIÓN','CONCEPCIÓN','MARÍA','LUCÍA','SOFÍA','ROCÍO','BELÉN','INÉS','GÓMEZ','LÓPEZ','PÉREZ','GARCÍA','RODRÍGUEZ','MARTÍNEZ','HERNÁNDEZ','GONZÁLEZ','FERNÁNDEZ','SÁNCHEZ','RAMÍREZ','DÍAZ','VÁSQUEZ','VÁZQUEZ','JIMÉNEZ','GUTIÉRREZ','CHÁVEZ','RÍOS','LEÓN','CORDÓN','CASTAÑÓN','ALARCÓN','CARRIÓN','CALDERÓN','RINCÓN','MONZÓN','QUIÑÓNEZ','ÁLVAREZ','ÁVILA','ARÉVALO','BENÍTEZ','DOMÍNGUEZ','ESTÉVEZ','HUAMÁN','MENDÍVIL','MÁRQUEZ','NÚÑEZ','ORDÓÑEZ','TÁVARA','VÉLEZ','ZÚÑIGA'];
+function pvSepOEnie(w){
+  if (!/[? ]/.test(w)) return w;
+  const conEnie = w.replace(/[? ]/g,'Ñ'); if (PV_ENIE_SET.has(conEnie)) return conEnie;
+  const re = new RegExp('^'+w.replace(/[? ]/g,'.')+'$'), tilde = PV_NOMBRES_TILDE.find(x=>re.test(x)); if (tilde) return tilde; // JOS? → JOSÉ
+  const V = /[AEIOUÁÉÍÓÚ]/, partes = w.split(/[? ]/);
+  let out = partes[0];
+  for (let i=1; i<partes.length; i++){
+    const izq = partes[i-1], der = partes[i], a = izq.slice(-1), b = der.charAt(0);
+    // La Ñ en apellidos va entre vocales (PEÑA, MUÑOZ, IBAÑEZ) o al inicio (ÑAUPARI);
+    // tras consonante (CRUZ?O, CHOLAN?E, FELIX?O, CHARLY?E) es un espacio.
+    const enie = (!izq && V.test(b)) || (V.test(a) && V.test(b) && (izq.length<3 || der.length<3));
+    out += (enie ? 'Ñ' : ' ') + der;
+  }
+  return out;
+}
 function pvNombreOperador(raw){
-  let t = String(raw===null||raw===undefined ? '' : raw).replace(/Ã‘/g,'Ñ').replace(/Ã±/g,'ñ').replace(/\s+/g,' ').trim().toUpperCase();
-  t = t.replace(/([A-ZÁÉÍÓÚ])[? ]([AEIOU])/g, '$1Ñ$2'); // PE?A → PEÑA
+  let t = String(raw===null||raw===undefined ? '' : raw);
+  for (const [re, ch] of PV_MOJIBAKE) t = t.replace(re, ch);
+  // espacios raros (no separables, de ancho cero, controles) → espacio normal
+  t = t.normalize('NFC').replace(/[\u0080-\u009F\u00A0\u2000-\u200B\u202F\u3000]/g,' ').replace(/\s+/g,' ').trim().toUpperCase();
+  // "?" o " ": puede ser una Ñ perdida (PE?A) o un espacio perdido (CRUZ?OTINIANO)
+  t = t.split(' ').map(pvSepOEnie).join(' ').replace(/\s+/g,' ').trim();
   t = t.split(' ').map(w=>PV_APELLIDOS_ENIE[w] || w).join(' ');
   return PV_OP_DESCONOCIDO.test(t) ? '' : t;
 }
@@ -10727,7 +10753,8 @@ function renderDesempenoOperadores(actividades){
   const turnoPredominante = (st) => {
     const entries = Object.entries(st.turnos);
     if (!entries.length) return '—';
-    return entries.sort((a,b)=>b[1].horasTotal-a[1].horasTotal)[0][0];
+    const t = entries.sort((a,b)=>b[1].horasTotal-a[1].horasTotal)[0][0];
+    return /^d[ií]a$/i.test(t) ? 'Día' : t;
   };
 
   const filas = Array.from(porOperador.entries())
