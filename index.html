@@ -287,12 +287,12 @@
   /* ---------- Cabecera de cada pestaña: "» Título" + foto ---------- */
   .pv-head{
     position:relative; display:flex; align-items:center; gap:16px; flex-wrap:wrap;
-    min-height:84px; padding:12px 22px 14px; border-radius:12px; overflow:hidden;
+    min-height:84px; padding:12px 22px 14px; border-radius:12px; overflow:visible; z-index:40; /* visible: los desplegables de filtros no se cortan */
     border:1px solid var(--pv-border2); background: linear-gradient(180deg,var(--pv-card2),var(--pv-card));
     box-shadow: 0 0 0 1px rgba(46,110,220,.06), 0 14px 30px -22px rgba(0,0,0,.75);
   }
   .pv-head::after{ content:''; position:absolute; left:14px; right:14px; bottom:0; height:2px; background:linear-gradient(90deg,var(--pv-gold) 0%, var(--pv-gold) 35%, rgba(242,185,15,0) 100%); }
-  .pv-head-photo{ position:absolute; top:0; right:0; bottom:0; width:min(54%,860px); background-size:cover; background-position:center; }
+  .pv-head-photo{ position:absolute; top:0; right:0; bottom:0; width:min(54%,860px); background-size:cover; background-position:center; border-radius:0 12px 12px 0; overflow:hidden; }
   .pv-head-photo::before{ content:''; position:absolute; inset:0; background:linear-gradient(90deg, rgba(var(--pv-photo-fade),1) 0%, rgba(var(--pv-photo-fade),.55) 16%, rgba(var(--pv-photo-fade),0) 42%); }
   .pv-head-text{ position:relative; z-index:1; min-width:0; }
   .pv-title{ font-family:'Montserrat',sans-serif; font-weight:800; font-size:clamp(19px,1.45vw,29px); line-height:1.08; letter-spacing:-.01em; color:var(--pv-text); }
@@ -317,6 +317,16 @@
     border:1px solid var(--pv-border2); border-radius:3px; padding:1px 6px; background:rgba(0,0,0,.08);
   }
   [id^="filters_"] [data-filter-wrap] > .fms-btn > svg{ position:absolute; right:9px; bottom:10px; color:var(--pv-text); }
+  /* Panel desplegable de filtros: siempre por encima de las tarjetas y legible */
+  [id^="filters_"] [data-filter-wrap] > [data-panel-id]{ z-index:60; width:260px; background:var(--pv-card2) !important; border:1px solid var(--pv-border2) !important; box-shadow:0 18px 40px -10px rgba(0,0,0,.75); color:var(--pv-text); }
+  [id^="filters_"] [data-filter-wrap] > [data-panel-id].pv-dd-right{ right:0; }
+  [id^="filters_"] [data-filter-wrap] > [data-panel-id] label{ color:var(--pv-text); font-size:12px; }
+  [id^="filters_"] [data-filter-wrap] > [data-panel-id] label:hover{ background:rgba(242,185,15,.10) !important; }
+  [id^="filters_"] [data-filter-wrap] > [data-panel-id] input[type=checkbox]{ accent-color:var(--pv-gold); width:14px; height:14px; }
+  .pv-filtro-aviso{ flex-basis:100%; margin:2px 0 0; font-size:10.5px; line-height:1.3; color:var(--pv-muted); text-align:right; max-width:760px; margin-left:auto; }
+  .pv-dd-search{ width:100%; margin-bottom:6px; padding:5px 8px; border-radius:6px; border:1px solid var(--pv-border2); background:rgba(0,0,0,.18); color:var(--pv-text); font-size:12px; outline:none; }
+  .pv-dd-search:focus{ border-color:var(--pv-gold); }
+  html:not(.dark) .pv-dd-search{ background:#fff; }
   [id^="filters_"] [data-filter-wrap] > .fms-btn.border-teal{ border-color:var(--pv-gold); box-shadow:0 0 0 1px rgba(242,185,15,.25); }
   [id^="filters_"] > div:first-child{ background:var(--pv-card2) !important; border-color:var(--pv-border2) !important; border-radius:9px !important; padding:8px 10px !important; }
   [id^="filters_"] input[type="date"]{ background:rgba(61,111,242,.18); border:1px solid var(--pv-border2); border-radius:4px; padding:2px 5px; font-size:12px; font-weight:600; color:var(--pv-text); width:118px !important; }
@@ -3883,20 +3893,34 @@ function applyDateFilter(records, dateCol, dateFrom, dateTo){
     return true;
   });
 }
+// Valores de filtro normalizados (igual que las dimensiones del Power BI):
+//  · Fase: "F09A" (TON ROTO), "09A" (Frag/Blasting) y "016A" son la misma fase → 09A, 10, 11, 16A.
+//  · Proyecto: en Vibraciones un disparo puede traer "TD_…_007/TD_…_003_PC" (puente BRIDGE_VIB_PROY) → cuenta para cada proyecto.
+//  · Banco: TON ROTO no trae columna Banco; se toma del código de proyecto (TD_09A_3116_001 → 3116).
+function pvCanonFase(v){ let t = String(v).trim().toUpperCase().replace(/^FASE\s*/,'').replace(/^F(?=\d)/,'');
+  if (!/^\d+[A-Z]?$/.test(t)) return String(v).trim();
+  t = t.replace(/^0+(?=\d)/,''); return /^\d[A-Z]$/.test(t) ? '0'+t : t; }
+function pvValoresFiltro(records, r, col){
+  const raw = r[col];
+  if (raw===null||raw===undefined||String(raw).trim()==='') return ['(Sin dato)'];
+  const v = String(raw).trim();
+  if (/^fase$/i.test(col)) return [pvCanonFase(v)];
+  if (col==='PROYECTO' && v.includes('/') && /^TD_/i.test(v)) return v.split('/').map(x=>x.trim()).filter(Boolean);
+  return [v];
+}
 function applyCategoryFilter(records, col, selectedSet){
   if (!selectedSet || selectedSet.size===0) return records;
-  return records.filter(r=>{
-    const raw = r[col];
-    const v = (raw===null||raw===undefined||String(raw).trim()==='') ? '(Sin dato)' : String(raw).trim();
-    return selectedSet.has(v);
-  });
+  return records.filter(r=> pvValoresFiltro(records, r, col).some(v=>selectedSet.has(v)));
+}
+// Banco derivado del código de proyecto (para hojas sin columna BANCO, p. ej. TON ROTO)
+function applyBancoDesdeProyecto(records, colProy, selectedSet){
+  if (!selectedSet || selectedSet.size===0) return records;
+  return records.filter(r=>{ const m = String(r[colProy]||'').match(/_(\d{4})_/); return m && selectedSet.has(m[1]); });
 }
 function distinctValues(records, col){
   const s = new Set();
   for (const r of records){
-    const raw = r[col];
-    const v = (raw===null||raw===undefined||String(raw).trim()==='') ? '(Sin dato)' : String(raw).trim();
-    s.add(v);
+    for (const v of pvValoresFiltro(records, r, col)) s.add(v);
   }
   return Array.from(s).sort((a,b)=>a.localeCompare(b,'es',{numeric:true}));
 }
@@ -3966,7 +3990,8 @@ function buildDropdownMultiSelect(container, label, options, selectedSet, onChan
         <button class="text-[11px] font-semibold text-teal hover:underline" data-act="all">Todos</button>
         <button class="text-[11px] font-semibold text-slate-400 hover:underline" data-act="none">Ninguno</button>
       </div>
-      <div class="checklist max-h-56 overflow-y-auto space-y-0.5">
+      ${options.length>8 ? `<input type="search" class="pv-dd-search" placeholder="Buscar ${escapeHtml(label.toLowerCase())}… (${options.length})">` : ''}
+      <div class="checklist space-y-0.5" style="max-height:min(280px,55vh);overflow-y:auto;overscroll-behavior:contain">
         ${options.map(opt=>`<label class="flex items-center gap-2 text-xs px-1.5 py-1 rounded hover:bg-slate-50 dark:hover:bg-panel-surface cursor-pointer">
           <input type="checkbox" value="${escapeHtml(opt)}" ${selectedSet.has(opt)?'checked':''} class="rounded border-slate-300 text-teal focus:ring-teal/40 shrink-0">
           <span class="truncate">${escapeHtml(opt)}</span>
@@ -3989,8 +4014,15 @@ function buildDropdownMultiSelect(container, label, options, selectedSet, onChan
     e.stopPropagation();
     const willOpen = !panel.classList.contains('open');
     document.querySelectorAll('[data-panel-id].open').forEach(p=>p.classList.remove('open'));
-    if (willOpen){ panel.classList.add('open'); openFilterPanelId = panelId; } else openFilterPanelId=null;
+    if (willOpen){
+      panel.classList.remove('pv-dd-right'); panel.classList.add('open'); openFilterPanelId = panelId;
+      if (panel.getBoundingClientRect().right > window.innerWidth - 8) panel.classList.add('pv-dd-right');
+      const q = panel.querySelector('.pv-dd-search'); if (q){ q.value=''; q.dispatchEvent(new Event('input')); setTimeout(()=>q.focus(), 0); }
+    } else openFilterPanelId=null;
   });
+  const qIn = panel.querySelector('.pv-dd-search');
+  if (qIn) qIn.addEventListener('input', ()=>{ const q = qIn.value.trim().toLowerCase();
+    panel.querySelectorAll('.checklist label').forEach(l=>{ l.style.display = (!q || l.textContent.toLowerCase().includes(q)) ? '' : 'none'; }); });
   panel.addEventListener('click', e=>e.stopPropagation());
   panel.querySelectorAll('input[type=checkbox]').forEach(cb=>{
     cb.addEventListener('change', ()=>{
@@ -4119,8 +4151,30 @@ function renderFilters(tabKey){
   });
 }
 
+// Aviso bajo los filtros: qué tarjetas no cambian con el filtro elegido porque su hoja no trae
+// esa columna (mismo comportamiento que las relaciones del Power BI). Así no parece que el filtro "no funciona".
+const PV_FILTRO_ALCANCE = {
+  control: { proyecto:'Proyecto, Fase y Banco filtran TM roto por proyecto, P80, voladura y vibraciones (PPV / Air Blast).',
+             material:'Material solo filtra fragmentación (P80).',
+             fijo:'No cambian: TM roto / TM minado / metros / utilización / velocidad / costos unitarios, mapa de perforadoras y tendencia — vienen de Plan vs Ejecutado y Drilling, que no tienen proyecto (igual que en el Power BI).' },
+  perforacion_pc: { proyecto:'Proyecto filtra la voladura de pre-corte (explosivo, kg/taladro, C.U voladura).',
+             fijo:'Metros, utilización, OEE y horas vienen de DrillingPC, que no tiene proyecto: usa el filtro Equipo.' },
+  voladura_pc: { proyecto:'Proyecto filtra el pre-corte (Blasting PC).', fijo:'Los indicadores de producción (explosivo, factor de carga, insumos) vienen de Plan vs Ejecutado, que no tiene proyecto.' },
+  perforacion: { equipo:'Con Equipo, utilización, disp. mecánica, velocidad y taladros salen de Drilling por perforadora; el plan es de flota.' },
+};
+function pvFiltroAviso(tabKey){
+  const cont = document.getElementById('filters_'+tabKey); if (!cont) return;
+  let el = cont.querySelector('.pv-filtro-aviso');
+  const cfg = PV_FILTRO_ALCANCE[tabKey], f = filters[tabKey];
+  const act = f ? Object.keys(f).filter(k=>f[k] instanceof Set && f[k].size) : [];
+  const txt = !cfg || !act.length ? '' : [ (act.some(k=>['proyecto','fase','banco'].includes(k)) && cfg.proyecto) || '', (act.includes('material') && cfg.material) || '', (act.includes('equipo') && cfg.equipo) || '',
+    (act.some(k=>['proyecto','fase','banco','material'].includes(k)) && cfg.fijo) || '' ].filter(Boolean).join(' ');
+  if (!txt){ if (el) el.remove(); return; }
+  if (!el){ el = document.createElement('p'); el.className = 'pv-filtro-aviso'; cont.appendChild(el); }
+  el.textContent = 'ⓘ ' + txt;
+}
 function renderTab(tabKey){
-  try{
+  try{ setTimeout(()=>pvFiltroAviso(tabKey), 0);
     if (tabKey==='inicio') renderTabInicio();
     else if (tabKey==='control') renderTabControl();
     else if (tabKey==='voladura') renderTabVoladura();
@@ -7659,20 +7713,25 @@ function renderPerforacionPro({ f, peData, drillData, peRecs, drillRecs, idPrefi
     pvTile(kpiTop, { icon:'📏', title:'Metros perforados', short:'Metros', unit:'m', planVal:metPlan, realVal:metEjec, decimals:0,
       planLabel: (f.equipo && f.equipo.size) ? 'Plan flota' : 'Plan',
       spark: pvSerieSum(drillRecs, DATE_COL.drilling, 'Metros Perforados', B) });
-    const talPlan = sumCol(peRecs,'TALADROS DIA (PLAN)').sum, talEjec = sumCol(peRecs,'TALADROS (EJECUTADO)').sum;
-    pvTile(kpiTop, { icon:'🕳️', title:'Taladros', unit:'', planVal:talPlan, realVal:talEjec, decimals:0,
-      spark: pvSerieSum(peRecs, DATE_COL.planEjec, 'TALADROS (EJECUTADO)', B) });
-    pvTile(kpiTop, { icon:'⚙️', title:'Utilización', unit:'%', planVal:avgNonZero(peRecs,'UTILIZACION PLAN (%)'), realVal:avgNonZero(peRecs,'UTILIZACION EJEC (%)'), decimals:1,
-      spark: pvSerieAvg(peRecs, DATE_COL.planEjec, 'UTILIZACION EJEC (%)', B) });
-    pvTile(kpiTop, { icon:'🔧', title:'Disponibilidad mecánica', short:'Disp. mecánica', unit:'%', planVal:avgNonZero(peRecs,'D.M. PLAN (%)'), realVal:avgNonZero(peRecs,'D.M. EJEC (%)'), decimals:1,
-      spark: pvSerieAvg(peRecs, DATE_COL.planEjec, 'D.M. EJEC (%)', B) });
-    pvTile(kpiTop, { icon:'🚀', title:'Velocidad', unit:'m/h', planVal:velPlan, realVal:velEjec, decimals:1,
-      spark: pvSerieAvg(peRecs, DATE_COL.planEjec, 'VELOC. EJEC (m/Hr)', B) });
-    const usagePlan = avgNonZero(peRecs,'USAGE PLAN (%)'), usageEjec = avgNonZero(peRecs,'USAGE EJEC (%)');
+    // Con filtro de perforadora el real sale de la hoja Drilling (por equipo), igual que las medidas
+    // del Power BI "Utilización / Disponibilidad Mecánica / Velocidad Perforación"; el plan es de flota.
+    const porEq = !!(f.equipo && f.equipo.size), plL = porEq ? 'Plan flota' : 'Plan';
+    const pct100 = (recs, col)=>{ const v = recs.map(r=>parseNumber(r[col])).filter(x=>x!==null && x>0 && x<=100); return v.length ? v.reduce((a,b)=>a+b,0)/v.length : null; };
+    const serieEq = (col, fn)=> pvSplit(drillRecs, DATE_COL.drilling, B).map(rs=>fn(rs, col));
+    const talPlan = sumCol(peRecs,'TALADROS DIA (PLAN)').sum, talEjec = porEq ? sumCol(drillRecs,'Taladros Perforados').sum : sumCol(peRecs,'TALADROS (EJECUTADO)').sum;
+    pvTile(kpiTop, { icon:'🕳️', title:'Taladros', unit:'', planVal:talPlan, realVal:talEjec, decimals:0, planLabel:plL,
+      spark: porEq ? pvSerieSum(drillRecs, DATE_COL.drilling, 'Taladros Perforados', B) : pvSerieSum(peRecs, DATE_COL.planEjec, 'TALADROS (EJECUTADO)', B) });
+    pvTile(kpiTop, { icon:'⚙️', title:'Utilización', unit:'%', planVal:avgNonZero(peRecs,'UTILIZACION PLAN (%)'), realVal: porEq ? pct100(drillRecs,'Utilización') : avgNonZero(peRecs,'UTILIZACION EJEC (%)'), decimals:1, planLabel:plL,
+      spark: porEq ? serieEq('Utilización', pct100) : pvSerieAvg(peRecs, DATE_COL.planEjec, 'UTILIZACION EJEC (%)', B) });
+    pvTile(kpiTop, { icon:'🔧', title:'Disponibilidad mecánica', short:'Disp. mecánica', unit:'%', planVal:avgNonZero(peRecs,'D.M. PLAN (%)'), realVal: porEq ? pct100(drillRecs,'Disp. Mecánica') : avgNonZero(peRecs,'D.M. EJEC (%)'), decimals:1, planLabel:plL,
+      spark: porEq ? serieEq('Disp. Mecánica', pct100) : pvSerieAvg(peRecs, DATE_COL.planEjec, 'D.M. EJEC (%)', B) });
+    pvTile(kpiTop, { icon:'🚀', title:'Velocidad', unit:'m/h', planVal:velPlan, realVal: porEq ? avgNonZero(drillRecs,'Velocidad') : velEjec, decimals:1, planLabel:plL,
+      spark: porEq ? serieEq('Velocidad', avgNonZero) : pvSerieAvg(peRecs, DATE_COL.planEjec, 'VELOC. EJEC (m/Hr)', B) });
+    const usagePlan = avgNonZero(peRecs,'USAGE PLAN (%)'), usageEjec = porEq ? pct100(drillRecs,'USA') : avgNonZero(peRecs,'USAGE EJEC (%)');
     if (usagePlan!==null || usageEjec!==null){
-      pvTile(kpiTop, { icon:'⏱️', title:'Usage', unit:'%', planVal:usagePlan, realVal:usageEjec, decimals:1,
+      pvTile(kpiTop, { icon:'⏱️', title:'Usage', unit:'%', planVal:usagePlan, realVal:usageEjec, decimals:1, planLabel:plL,
         note: usagePlan===null ? 'Sin Plan disponible en el Excel — solo valor ejecutado.' : '',
-        spark: pvSerieAvg(peRecs, DATE_COL.planEjec, 'USAGE EJEC (%)', B) });
+        spark: porEq ? serieEq('USA', pct100) : pvSerieAvg(peRecs, DATE_COL.planEjec, 'USAGE EJEC (%)', B) });
     }
     if (drillData.length){
       pvTile(kpiTop, { icon:'🎯', title:'Calidad de perforación (taladros sin reperforar)', short:'Calidad perf.', unit:'%', planVal:PV_META_CALIDAD_PERF, realVal:calidadPerforacion(drillRecs), decimals:1, planLabel:'Meta',
@@ -7724,7 +7783,8 @@ function renderPerforacionPro({ f, peData, drillData, peRecs, drillRecs, idPrefi
   }
   const cGv = document.getElementById(`pv_${P}_gvel`);
   if (cGv){
-    if (velEjec!==null) ProChart.gauge(cGv, { value:velEjec, plan:velPlan, goodDirection:'higher', fmt: v=> fmtNum(v,1) });
+    const velG = (isProd && f.equipo && f.equipo.size) ? avgNonZero(drillRecs,'Velocidad') : velEjec; // por perforadora si hay filtro de equipo
+    if (velG!==null) ProChart.gauge(cGv, { value:velG, plan:velPlan, goodDirection:'higher', fmt: v=> fmtNum(v,1) });
     else ProChart.empty(cGv);
   }
 
@@ -8570,6 +8630,7 @@ function renderTabControl(){
   let tonRecs = applyDateFilter(DATA.tonRoto, DATE_COL.tonRoto, f.dateFrom, f.dateTo);
   tonRecs = applyCategoryFilter(tonRecs, 'PROYECTO', f.proyecto);
   tonRecs = applyCategoryFilter(tonRecs, 'Fase', f.fase);
+  tonRecs = applyBancoDesdeProyecto(tonRecs, 'PROYECTO', f.banco);
   let fragRecs = applyDateFilter(DATA.frag, DATE_COL.frag, f.dateFrom, f.dateTo);
   fragRecs = applyCategoryFilter(fragRecs, 'PROYECTO', f.proyecto);
   fragRecs = applyCategoryFilter(fragRecs, 'FASE', f.fase);
@@ -8577,8 +8638,11 @@ function renderTabControl(){
   fragRecs = applyCategoryFilter(fragRecs, 'MATERIAL', f.material);
   let blastRecs = applyDateFilter(DATA.blasting, DATE_COL.blasting, f.dateFrom, f.dateTo);
   blastRecs = applyCategoryFilter(blastRecs, 'PROYECTO', f.proyecto);
+  blastRecs = applyCategoryFilter(blastRecs, 'FASE', f.fase);
+  blastRecs = applyCategoryFilter(blastRecs, 'BANCO', f.banco);
   const drillRecs = applyDateFilter(DATA.drilling, DATE_COL.drilling, f.dateFrom, f.dateTo);
-  const vibRecs = applyDateFilter(DATA.vib, DATE_COL.vib, f.dateFrom, f.dateTo);
+  // Vibraciones por proyecto (como BRIDGE_VIB_PROY del Power BI); banco desde el código de proyecto
+  const vibRecs = applyBancoDesdeProyecto(applyCategoryFilter(applyDateFilter(DATA.vib, DATE_COL.vib, f.dateFrom, f.dateTo), 'PROYECTO', f.proyecto), 'PROYECTO', f.banco);
   const pePcRecs = applyDateFilter(DATA.planEjecPC, DATE_COL.planEjecPC, f.dateFrom, f.dateTo);
   const drillPcRecs = applyDateFilter(DATA.drillingPC, DATE_COL.drillingPC, f.dateFrom, f.dateTo);
   const blastPcRecs = applyDateFilter(DATA.blastingPC, DATE_COL.blastingPC, f.dateFrom, f.dateTo);
@@ -8589,7 +8653,7 @@ function renderTabControl(){
   const compareOn = f.compareMode && f.compareDateFrom && f.compareDateTo;
   const fragRecsCompare = compareOn ? applyCategoryFilter(applyCategoryFilter(applyCategoryFilter(applyCategoryFilter(
     applyDateFilter(DATA.frag, DATE_COL.frag, f.compareDateFrom, f.compareDateTo), 'PROYECTO', f.proyecto), 'FASE', f.fase), 'BANCO', f.banco), 'MATERIAL', f.material) : null;
-  const vibRecsCompare = compareOn ? applyDateFilter(DATA.vib, DATE_COL.vib, f.compareDateFrom, f.compareDateTo) : null;
+  const vibRecsCompare = compareOn ? applyBancoDesdeProyecto(applyCategoryFilter(applyDateFilter(DATA.vib, DATE_COL.vib, f.compareDateFrom, f.compareDateTo), 'PROYECTO', f.proyecto), 'PROYECTO', f.banco) : null;
   const drillRecsCompare = compareOn ? applyDateFilter(DATA.drilling, DATE_COL.drilling, f.compareDateFrom, f.compareDateTo) : null;
 
   const {min, max} = dateMinMax(peRecs.map(r=>r[DATE_COL.planEjec]).filter(isDateVal));
@@ -9521,15 +9585,15 @@ function renderTabFrag(){
   // en un solo gráfico en vez de mostrar solo Mineral.
   const fases = distinctValues(recs, 'FASE');
   if (fases.length && chartCanvas){
-    const p80ByFaseM = fases.map(fase => sumCol(fragMineralTab.filter(r=>String(r['FASE']||'').trim()===fase), 'P80 (pulg)').avg);
-    const targetByFaseM = fases.map(fase => sumCol(fragMineralTab.filter(r=>String(r['FASE']||'').trim()===fase), 'Target P80 (Pulg.)').avg);
+    const p80ByFaseM = fases.map(fase => sumCol(fragMineralTab.filter(r=>pvCanonFase(r['FASE']||'')===fase), 'P80 (pulg)').avg);
+    const targetByFaseM = fases.map(fase => sumCol(fragMineralTab.filter(r=>pvCanonFase(r['FASE']||'')===fase), 'Target P80 (Pulg.)').avg);
     const datasetsFase = [
       { label:'P80 Real (Mineral)', data:p80ByFaseM, color: c.teal },
       { label:'Target (Mineral)', data:targetByFaseM, color: c.text+'88' },
     ];
     if (fragDesmonteTab.length){
-      const p80ByFaseD = fases.map(fase => sumCol(fragDesmonteTab.filter(r=>String(r['FASE']||'').trim()===fase), 'P80 (pulg)').avg);
-      const targetByFaseD = fases.map(fase => sumCol(fragDesmonteTab.filter(r=>String(r['FASE']||'').trim()===fase), 'Target P80 (Pulg.)').avg);
+      const p80ByFaseD = fases.map(fase => sumCol(fragDesmonteTab.filter(r=>pvCanonFase(r['FASE']||'')===fase), 'P80 (pulg)').avg);
+      const targetByFaseD = fases.map(fase => sumCol(fragDesmonteTab.filter(r=>pvCanonFase(r['FASE']||'')===fase), 'Target P80 (Pulg.)').avg);
       datasetsFase.push(
         { label:'P80 Real (Desmonte)', data:p80ByFaseD, color: c.amber },
         { label:'Target (Desmonte)', data:targetByFaseD, color: c.text+'55' },
