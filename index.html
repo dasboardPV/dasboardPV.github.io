@@ -408,6 +408,10 @@
 
   /* ---------- Perforación / Pre-corte (pantalla única) ---------- */
   .pv-kpis-8{ grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .pv-kpis-6{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+  @media (min-width:1300px){ .pv-kpis.pv-kpis-6{ grid-template-columns:repeat(6,minmax(0,1fr)); } }
+  @media (max-width:700px){ .pv-kpis.pv-kpis-6{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .pv-row.pv-row-pca{ flex:0.95 1 0; } .pv-row.pv-row-pcb{ flex:1.15 1 0; }
   @media (min-width:1500px){ .pv-kpis.pv-kpis-8{ grid-template-columns:repeat(8,minmax(0,1fr)); } }
   @media (max-width:700px){ .pv-kpis.pv-kpis-8{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
   .pv-kpi-sparkbox{ position:relative; height:24px; margin:5px -4px -3px; }
@@ -447,6 +451,28 @@
   .pv-kpis-9{ grid-template-columns:repeat(3,minmax(0,1fr)); }
   @media (min-width:900px) and (max-width:1499px){ .pv-kpis.pv-kpis-9{ grid-template-columns:repeat(5,minmax(0,1fr)); } }
   @media (min-width:1100px){ .pv-row-pc-b{ grid-template-columns: 5fr 3.3fr 4.2fr; } }
+  /* Pre-corte (igual que la página del Power BI) */
+  .pv-kpis-7{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  @media (min-width:900px){ .pv-kpis.pv-kpis-7{ grid-template-columns:repeat(4,minmax(0,1fr)); } }
+  @media (min-width:1300px){ .pv-kpis.pv-kpis-7{ grid-template-columns:repeat(7,minmax(0,1fr)); } }
+  @media (min-width:1100px){ .pv-row-pca{ grid-template-columns: 4.6fr 4.8fr 2.6fr; } .pv-row-pcb{ grid-template-columns: 4.4fr 3.4fr 4.2fr; } }
+  .pv-col-stack{ display:flex; flex-direction:column; gap:10px; min-height:0; }
+  .pv-col-stack > .pv-card{ flex:1 1 0; min-height:150px; }
+  .pv-col-stack > .pv-card.gold-top{ flex:1.45 1 0; }
+  /* Filas con tarjetas apiladas: la fila crece hasta contenerlas, nunca se montan sobre la siguiente */
+  @media (min-width:1100px){
+    .pv-row:has(> .pv-col-stack){ min-height:max-content; }
+    .pv-col-stack > .pv-card{ overflow:hidden; }
+    .pv-row-pcb .pv-col-stack > .pv-card.gold-top{ min-height:265px; }
+    .pv-row-frag-a .pv-col-stack > .pv-card{ min-height:165px; }
+  }
+  .pv-donut-row{ display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1.15fr); gap:8px; align-items:center; flex:1 1 0; min-height:120px; }
+  .pv-donut-row .pv-chart{ height:100%; min-height:120px; }
+  .pv-donut-row{ grid-template-columns: minmax(80px,0.8fr) minmax(0,1.5fr); }
+  #pv_pc_explosivo_tabla{ overflow:hidden; } #pv_pc_explosivo_tabla td{ padding:3px 4px; font-size:10.5px; white-space:nowrap; }
+  #pv_pc_explosivo_tabla td.b{ max-width:118px; overflow:hidden; text-overflow:ellipsis; }
+  .pv-pc-mtx td, .pv-pc-mtx th{ text-align:center; } .pv-pc-mtx td.b{ text-align:left; }
+  .pv-ic{ display:inline-block; width:12px; text-align:center; font-size:11px; margin-right:4px; } .pv-ic.g{ color:var(--pv-green); } .pv-ic.o{ color:var(--pv-amber); } .pv-ic.r{ color:var(--pv-red); }
   .pv-oee{ display:flex; align-items:center; gap:12px; height:100%; }
   .pv-oee-l{ flex:1; min-width:0; }
   .pv-oee-big{ font-family:'Montserrat',sans-serif; font-weight:800; font-size:clamp(22px,1.7vw,32px); color:var(--pv-text); line-height:1; }
@@ -465,9 +491,13 @@
   .pv-stack-leg{ display:flex; flex-wrap:wrap; gap:5px 14px; font-size:10.5px; color:var(--pv-muted); }
   .pv-stack-leg i{ display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:5px; vertical-align:-1px; }
   .pv-stack-leg b{ color:var(--pv-text); font-family:'Montserrat',sans-serif; }
-  .pv-stack-kpis{ display:flex; gap:22px; margin-top:12px; padding-top:10px; border-top:1px solid var(--pv-border); }
+  .pv-stack-kpis{ display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:8px; padding-top:7px; border-top:1px solid var(--pv-border); }
+  .pv-stack-kpis > div{ display:flex; align-items:baseline; gap:6px; }
   .pv-stack-kpis span{ display:block; font-size:10px; color:var(--pv-muted); font-weight:600; }
-  .pv-stack-kpis b{ font-family:'Montserrat',sans-serif; font-weight:800; font-size:clamp(16px,1.2vw,22px); }
+  .pv-stack-kpis b{ font-family:'Montserrat',sans-serif; font-weight:800; font-size:clamp(13px,1vw,17px); }
+  #pv_perf_pc_trabajo_kpis .pv-mini{ padding:4px 6px; }
+  #pv_perf_pc_trabajo_kpis .pv-mini b{ font-size:clamp(11.5px,.85vw,15px); overflow:visible; text-overflow:clip; }
+  #pv_perf_pc_trabajo_kpis .pv-mini span{ white-space:normal; line-height:1.15; }
 
   /* Títulos de las secciones existentes con la tipografía del Power BI */
   .dark section[data-panel] h4.font-display{ font-family:'Montserrat',sans-serif; font-weight:800; letter-spacing:.005em; }
@@ -548,7 +578,7 @@
   .pv-acts{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
   .pv-act{ border:1px solid var(--pv-border2); border-radius:7px; background:rgba(0,0,0,.12); padding:6px 9px; min-width:0; }
   .pv-act span{ display:block; font-family:'Montserrat',sans-serif; font-weight:800; font-size:8.5px; letter-spacing:.04em; text-transform:uppercase; color:var(--pv-muted); }
-  .pv-act b{ display:block; margin-top:2px; font-family:'Montserrat',sans-serif; font-weight:800; font-size:13px; color:var(--pv-text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .pv-act b{ display:block; margin-top:2px; font-family:'Montserrat',sans-serif; font-weight:800; font-size:clamp(11px,.8vw,13px); color:var(--pv-text); white-space:normal; overflow-wrap:anywhere; line-height:1.2; }
   .pv-act b.pos{ color:var(--pv-green); }
   .pv-act small{ display:block; font-size:9.5px; color:var(--pv-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .pv-act em{ font-style:normal; font-weight:800; } .pv-act em.neg{ color:var(--pv-red); } .pv-act em.pos{ color:var(--pv-green); }
@@ -559,10 +589,13 @@
 
   /* ---------- Fragmentación (pantalla única) ---------- */
   .pv-row-frag-a > .pv-card{ min-height:205px; }
+  .pv-badge-st{ text-align:center; margin-top:2px; } .pv-badge-st span{ display:inline-block; padding:2px 10px; border-radius:999px; font:800 9.5px 'Montserrat',sans-serif; letter-spacing:.04em; }
+  .pv-badge-st .g{ background:rgba(46,204,113,.16); color:var(--pv-green); } .pv-badge-st .o{ background:rgba(242,185,15,.16); color:var(--pv-amber); } .pv-badge-st .r{ background:rgba(229,72,77,.16); color:var(--pv-red); }
   @media (min-width:1100px){
-    .pv-row-frag-a{ flex:0 0 212px !important; grid-template-columns: 2fr 1.7fr 2fr 2.6fr 3fr 2.6fr; }
-    .pv-row-frag-b{ grid-template-columns: 4.4fr 3.2fr 4.4fr; }
-    .pv-row-frag-c{ grid-template-columns: 3.6fr 4.4fr 4fr; }
+    .pv-row-frag-a{ flex:1.15 1 0 !important; grid-template-columns: 2.1fr 2fr 2.1fr 2.9fr 3.6fr; }
+    .pv-row-frag-b{ grid-template-columns: 4fr 4fr 4fr; }
+    .pv-row-frag-c{ grid-template-columns: 4.6fr 7.4fr; }
+    .pv-row-frag-a .pv-fdev{ flex:0 0 auto; } .pv-row-frag-a .pv-frank{ flex:1 1 0; }
   }
   .pv-comp-l{ min-width:0; container-type:inline-size; }
   .pv-comp-l p{ display:flex; align-items:center; gap:6px; margin:3px 0; font-size:10px; font-weight:600; color:var(--pv-text); white-space:nowrap; }
@@ -736,6 +769,11 @@
   .pv-ope-k6 .pv-ik-t{ padding:6px 10px; } .pv-ope-k6 .pv-ik-t .v{ font-size:18px; }
   @media (min-width:1400px){ .pv-ope-k{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
   .pv-ope-k .v .pos{ color:var(--pv-green); } .pv-ope-k .v .neg{ color:var(--pv-red); } .pv-ope-k .v .warn{ color:var(--pv-amber); } .pv-ope-k .s b.pos{ color:var(--pv-green); }
+  /* Operadores: una línea por fila (nombres y causas largas se recortan con … y se ven completos al pasar el mouse) */
+  .pv-tope td, #pv_ope_ranking td, #pv_ope_aceros td{ white-space:nowrap; padding-top:3px; padding-bottom:3px; }
+  .pv-tope td.b, #pv_ope_ranking td.b.l, #pv_ope_aceros td.b{ max-width:190px; overflow:hidden; text-overflow:ellipsis; }
+  .pv-tope td.l{ max-width:300px; overflow:hidden; text-overflow:ellipsis; }
+  .pv-ope-k .pv-ik-t .v{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .pv-tope td.l, .pv-table td.l{ text-align:left; } .pv-table td.neg{ color:var(--pv-red); } .pv-table td b.warn{ color:#F59E0B; }
   .pv-dist{ display:flex; height:15px; min-width:170px; border-radius:3px; overflow:hidden; background:rgba(148,163,184,.12); }
   .pv-dist u{ display:block; text-decoration:none; font-family:'Montserrat',sans-serif; font-weight:800; font-size:8.5px; line-height:15px; color:#0B1A33; padding-left:3px; white-space:nowrap; overflow:hidden; }
@@ -1196,7 +1234,7 @@
           </div>
         </div>
 
-        <div id="kpi_voladura_ratios" class="pv-kpis pv-kpis-8"></div>
+        <div id="kpi_voladura_ratios" class="pv-kpis pv-kpis-6"></div>
 
         <div class="pv-row pv-row-vol-a">
           <div class="pv-card">
@@ -1459,27 +1497,31 @@
         </div>
 
         <div class="pv-row pv-row-frag-a">
-          <div class="pv-card"><p class="pv-card-title">P80 ejecutado vs plan — Mineral</p><div class="pv-chart"><canvas id="pv_frag_g_m"></canvas></div></div>
-          <div class="pv-card"><p id="pv_frag_ring_t" class="pv-card-title">Cumplimiento P80</p><div class="pv-chart"><canvas id="pv_frag_ring"></canvas></div></div>
-          <div class="pv-card"><p class="pv-card-title">P80 ejecutado vs plan — Desmonte</p><div class="pv-chart"><canvas id="pv_frag_g_d"></canvas></div></div>
-          <div class="pv-card"><p class="pv-card-title">Composición granulométrica</p>
-            <div class="pv-donutbox"><div class="pv-chart"><canvas id="pv_frag_comp_c"></canvas></div><div id="pv_frag_comp_l" class="pv-comp-l"></div></div>
-            <span id="pv_frag_comp" hidden></span></div>
-          <div class="pv-card pv-perc"><p class="pv-card-title">Fragmentación — percentiles (pulg)</p><div id="frag_percentiles"></div></div>
-          <div class="pv-card"><p class="pv-card-title">Desviación P80</p><p id="pv_frag_dev_v" class="pv-bigv"></p>
-            <div class="pv-chart" style="min-height:70px"><canvas id="pv_frag_dev"></canvas></div><p id="pv_frag_dev_s" class="pv-sm"></p></div>
+          <div class="pv-card"><p id="pv_frag_g_m_t" class="pv-card-title">P80 ejecutado vs plan</p><div class="pv-chart"><canvas id="pv_frag_g_m"></canvas></div><p id="pv_frag_g_m_s" class="pv-badge-st"></p></div>
+          <div class="pv-card"><p id="pv_frag_ring_t" class="pv-card-title">Cumplimiento P80</p><div class="pv-chart"><canvas id="pv_frag_ring"></canvas></div><p id="pv_frag_ring_s" class="pv-badge-st"></p></div>
+          <div class="pv-card"><p class="pv-card-title">P80 ejecutado vs plan — Desmonte</p><div class="pv-chart"><canvas id="pv_frag_g_d"></canvas></div><p id="pv_frag_g_d_s" class="pv-badge-st"></p></div>
+          <div class="pv-col-stack">
+            <div class="pv-card"><p class="pv-card-title">Composición granulométrica</p>
+              <div class="pv-donutbox"><div class="pv-chart"><canvas id="pv_frag_comp_c"></canvas></div><div id="pv_frag_comp_l" class="pv-comp-l"></div></div>
+              <span id="pv_frag_comp" hidden></span></div>
+            <div class="pv-card pv-perc"><p class="pv-card-title">Fragmentación — percentiles (pulg)</p><div id="frag_percentiles"></div></div>
+          </div>
+          <div class="pv-col-stack">
+            <div class="pv-card pv-fdev"><p class="pv-card-title">Desviación P80</p><p id="pv_frag_dev_v" class="pv-bigv"></p>
+              <div class="pv-chart" style="min-height:44px"><canvas id="pv_frag_dev"></canvas></div><p id="pv_frag_dev_s" class="pv-sm"></p></div>
+            <div class="pv-card pv-frank"><p class="pv-card-title center">Ranking desviación P80</p><p class="pv-card-sub" style="text-align:center">Fase · banco · material — cada material contra su meta (M 3" · D 8")</p><div id="pv_frag_rank" class="pv-scroll"></div></div>
+          </div>
         </div>
 
         <div class="pv-row pv-row-frag-b">
           <div class="pv-card"><p id="pv_frag_hist_t" class="pv-card-title center">Distribución granulométrica — histograma P80</p><div class="pv-chart"><canvas id="pv_frag_hist"></canvas></div></div>
           <div class="pv-card"><p id="pv_frag_lito_t" class="pv-card-title center">Fragmentación por litología</p><div class="pv-chart"><canvas id="pv_frag_lito"></canvas></div></div>
-          <div class="pv-card"><p class="pv-card-title center">Ranking desviación P80</p><p class="pv-card-sub" style="text-align:center">Fase · banco · material — cada material contra su propia meta</p><div id="pv_frag_rank" class="pv-scroll"></div></div>
+          <div class="pv-card"><p id="pv_frag_ef_t" class="pv-card-title center">Eficiencia de voladura — P80 vs F.P.</p><div class="pv-chart"><canvas id="pv_frag_ef"></canvas></div></div>
         </div>
 
         <div class="pv-row pv-row-frag-c">
           <div class="pv-card"><p id="pv_frag_lito_comp_t" class="pv-card-title center">Composición granulométrica por litología</p><div class="pv-chart"><canvas id="pv_frag_lito_comp"></canvas></div></div>
           <div class="pv-card"><p id="pv_frag_md_t" class="pv-card-title center">P80 Mineral – Desmonte vs meta</p><div class="pv-chart"><canvas id="pv_frag_md"></canvas></div></div>
-          <div class="pv-card"><p id="pv_frag_ef_t" class="pv-card-title center">Eficiencia de voladura — P80 vs F.P.</p><div class="pv-chart"><canvas id="pv_frag_ef"></canvas></div></div>
         </div>
       </div>
 
@@ -1694,25 +1736,18 @@
           </div>
         </div>
 
-        <div id="kpi_perforacion_pc_top" class="pv-kpis pv-kpis-9"></div>
+        <div id="kpi_perforacion_pc_top" class="pv-kpis pv-kpis-7"></div>
 
-        <div class="pv-row pv-row-perf-a">
+        <div class="pv-row pv-row-pca">
           <div class="pv-card">
-            <p id="pv_perf_pc_combo_title" class="pv-card-title center">Metros plan vs ejecutado</p>
-            <div class="pv-chart"><canvas id="pv_perf_pc_combo"></canvas></div>
+            <div class="pv-card-h"><div><p class="pv-card-title">Metros perforados PC vs meta</p><p class="pv-card-sub">Por mes · Drilling PC vs plan (Plan vs Ejec. PC)</p></div>
+              <div class="pv-legend"><span><i style="background:#3ECF8E"></i>Metros perforados PC</span><span><i style="background:#6D6DF2"></i>Plan metros PC</span></div></div>
+            <div class="pv-chart"><canvas id="pv_pc_metros_meta"></canvas></div>
           </div>
           <div class="pv-card">
-            <p id="pv_perf_pc_gcosto_title" class="pv-card-title center">Costo perforación</p>
-            <div class="pv-chart"><canvas id="pv_perf_pc_gcosto"></canvas></div>
-          </div>
-          <div class="pv-card">
-            <p class="pv-card-title center">Velocidad de perforación</p>
-            <div class="pv-chart"><canvas id="pv_perf_pc_gvel"></canvas></div>
-          </div>
-          <div class="pv-card">
-            <p class="pv-card-title">⛽ Fuel oil — consumo por hora</p>
-            <p id="fuel_ratio_perf_pc_total" class="pv-card-sub" style="margin-bottom:6px;white-space:normal"></p>
-            <div class="pv-scroll"><div id="fuel_ratio_perf_pc" class="space-y-1.5"></div></div>
+            <p class="pv-card-title center">Matriz de desempeño</p>
+            <p class="pv-card-sub" style="text-align:center">Por perforadora · ● en plan · ▲ atención · ◆ alerta</p>
+            <div id="pv_pc_matriz" class="pv-scroll"></div>
           </div>
           <div class="pv-card">
             <p class="pv-card-title">OEE — Pre-corte</p>
@@ -1720,24 +1755,35 @@
           </div>
         </div>
 
-        <div class="pv-row pv-row-pc-b">
-          <div class="pv-card gold-top">
-            <div class="pv-card-h">
-              <div><p class="pv-card-title">Trabajo en pre-corte · Perforación + Voladura</p><p class="pv-card-sub">Taladros perforados (Drilling PC) vs cargados (Blasting PC)</p></div>
-              <div class="pv-legend"><span><i style="background:var(--pv-blue-2)"></i>Perforados</span><span><i style="background:var(--pv-gold)"></i>Cargados</span></div>
+        <div class="pv-row pv-row-pcb">
+          <div class="pv-card">
+            <p class="pv-card-title center">Evolución de perforación y utilización</p>
+            <div class="pv-chart"><canvas id="pv_pc_evolucion"></canvas></div>
+          </div>
+          <div class="pv-col-stack">
+            <div class="pv-card">
+              <p class="pv-card-title center">Consumo de explosivo PC</p>
+              <div class="pv-donut-row"><div class="pv-chart"><canvas id="pv_pc_explosivo"></canvas></div><div id="pv_pc_explosivo_tabla"></div></div>
             </div>
-            <div id="pv_perf_pc_trabajo_kpis" class="pv-mini-row"></div>
-            <div class="pv-chart"><canvas id="pv_perf_pc_trabajo"></canvas></div>
+            <div class="pv-card">
+              <p class="pv-card-title">⛽ Combustible — Leopard (DI650i) PC</p>
+              <p id="fuel_ratio_perf_pc_total" class="pv-card-sub" style="margin-bottom:6px;white-space:normal"></p>
+              <div class="pv-scroll"><div id="fuel_ratio_perf_pc" class="space-y-1.5"></div></div>
+            </div>
           </div>
-          <div class="pv-card">
-            <p class="pv-card-title center">Calidad de perforación ≥ 93%</p>
-            <p class="pv-card-sub" style="text-align:center">Calidad = taladros sin reperforar · meta de tu Power BI</p>
-            <div id="pv_perf_pc_calidad" class="pv-scroll"></div>
-          </div>
-          <div class="pv-card">
-            <p class="pv-card-title">⏱ Reparto de horas — Pre-corte</p>
-            <p class="pv-card-sub">Horas operativas y demoras registradas en Drilling PC</p>
-            <div id="pv_perf_pc_horas" class="pv-scroll"></div>
+          <div class="pv-col-stack">
+            <div class="pv-card gold-top">
+              <div class="pv-card-h">
+                <div><p class="pv-card-title">Trabajo en pre-corte · Perforación + Voladura</p></div>
+                <div class="pv-legend"><span><i style="background:var(--pv-blue-2)"></i>Perforados</span><span><i style="background:var(--pv-gold)"></i>Cargados</span></div>
+              </div>
+              <div id="pv_perf_pc_trabajo_kpis" class="pv-mini-row"></div>
+              <div class="pv-chart"><canvas id="pv_perf_pc_trabajo"></canvas></div>
+            </div>
+            <div class="pv-card">
+              <p class="pv-card-title">⏱ Reparto de horas — Pre-corte</p>
+              <div id="pv_perf_pc_horas" class="pv-scroll"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -2133,7 +2179,7 @@
 <div class="pv-card teal-top">
             <p class="pv-card-title">👷 Operadores — indicadores clave <span class="pv-card-sub" style="display:inline;text-transform:none;font-weight:500">(100 = promedio de la flota en el período)</span></p>
             <div id="pv_ope_kpis" class="pv-ope-k pv-ope-k6"></div>
-            <p class="pv-card-sub" style="margin-top:4px;white-space:normal">P = m por hora perforando · U = % del tiempo perforando · Q = calidad (menos reperforación) · Puntaje = promedio de P, U y Q. Metros y taladros por operador son <b>estimados</b>: el total diario del equipo se reparte según las horas de perforación de cada operador. ◐ = temporada (pocas horas). Las fallas mecánicas no se atribuyen al operador. Registros sin operador se asignan al operador del mismo equipo, día y turno.</p>
+            <p class="pv-card-sub" style="margin-top:4px;white-space:normal">P = m por hora perforando · U = % del tiempo perforando · Q = calidad (menos reperforación) · Puntaje = promedio de P, U y Q. Metros y taladros por operador son <b>estimados</b>: el total diario del equipo se reparte según las horas de perforación de cada operador. Nivel «Temporada» = operador con pocas horas en el período. Las fallas mecánicas no se atribuyen al operador. Registros sin operador se asignan al operador del mismo equipo, día y turno.</p>
           </div>
         </div>
 
@@ -2215,7 +2261,7 @@
 
         <div class="pv-cos-grid b">
           <div class="pv-card gold-top">
-            <div class="pv-card-h"><div><p class="pv-card-title">$ Costos perforación y voladura — indicadores clave</p></div><div><p class="pv-card-sub"><span style="color:var(--pv-green)">✓ en meta</span> · <span style="color:var(--pv-amber)">⚠ hasta +15%</span> · <span style="color:var(--pv-red)">✕ sobre</span></p></div></div>
+            <div class="pv-card-h"><div><p class="pv-card-title">$ Costos perforación y voladura — indicadores clave</p></div><div><p class="pv-card-sub"><span style="color:var(--pv-green)">✓ en meta</span> · <span style="color:var(--pv-amber)">⚠ hasta +5%</span> · <span style="color:var(--pv-red)">✕ sobre</span></p></div></div>
             <div id="pv_cos_kpis" class="pv-ckpis pv-scroll"></div>
           </div>
           <div class="pv-card gold-top">
@@ -3028,7 +3074,7 @@ const filters = {
   voladura_pc:    { dateFrom:null, dateTo:null, proyecto:new Set() },
   frag:           { dateFrom:null, dateTo:null, proyecto:new Set(), fase:new Set(), banco:new Set(), material:new Set() },
   perforacion:    { dateFrom:null, dateTo:null, equipo:new Set() },
-  perforacion_pc: { dateFrom:null, dateTo:null, equipo:new Set() },
+  perforacion_pc: { dateFrom:null, dateTo:null, equipo:new Set(), proyecto:new Set() },
   vibraciones:    { dateFrom:null, dateTo:null, proyecto:new Set() },
   estadistica:    { dateFrom:null, dateTo:null, equipo:new Set() },
   operadores:     { dateFrom:null, dateTo:null, grupo:new Set(), equipo:new Set() },
@@ -3050,7 +3096,7 @@ const FILTER_DIMS = {
   voladura_pc:    [ {key:'proyecto', label:'Proyecto', src:()=>DATA.blastingPC, col:'PROYECTO'} ],
   frag:           [ {key:'proyecto', label:'Proyecto', src:()=>DATA.frag, col:'PROYECTO'}, {key:'fase', label:'Fase', src:()=>DATA.frag, col:'FASE'}, {key:'banco', label:'Banco', src:()=>DATA.frag, col:'BANCO'}, {key:'material', label:'Material', src:()=>DATA.frag, col:'MATERIAL'} ],
   perforacion:    [ {key:'equipo', label:'Equipo', src:()=>DATA.drilling, col:'Perforadora'} ],
-  perforacion_pc: [ {key:'equipo', label:'Equipo', src:()=>DATA.drillingPC, col:'Perforadora'} ],
+  perforacion_pc: [ {key:'proyecto', label:'Proyecto', src:()=>DATA.blastingPC, col:'PROYECTO'}, {key:'equipo', label:'Equipo', src:()=>DATA.drillingPC, col:'Perforadora'} ],
   vibraciones:    [ {key:'proyecto', label:'Proyecto', src:()=>DATA.vib, col:'PROYECTO'} ],
   estadistica:    [ {key:'equipo', label:'Equipo', src:()=>[...DATA.drilling, ...DATA.drillingPC], col:'Perforadora'} ],
   operadores:     [ {key:'grupo', label:'Grupo', src:()=>[{g:'Producción'},{g:'Pre-corte'}], col:'g'}, {key:'equipo', label:'Equipo', src:()=>DATA.actividades, col:'Equipo'} ],
@@ -3759,6 +3805,7 @@ function handleFile(file){
       const vib1 = found['Vib & Air Blast.'] ? parseSheet(wb, found['Vib & Air Blast.']) : [];
       const vib2 = found['Vib & Air Blast. (2)'] ? parseSheet(wb, found['Vib & Air Blast. (2)']) : [];
       DATA.vib = vib1.concat(vib2);
+      normalizarPuntosMonitoreo(DATA.vib);
       DATA.actividades = found['ACTIVIDADES'] ? parseSheet(wb, found['ACTIVIDADES']) : [];
       normalizeActividadesSchema(DATA.actividades);
       DATA.actividadesOutliersExcluidos = sanitizeActividadesOutliers(DATA.actividades);
@@ -4702,7 +4749,7 @@ const MiniChart = (function(){
   function lineTarget(canvas, { labels, data, color, planValue, decimals, pctValues, colors }){
     const { ctx, w, h } = setupCanvas(canvas);
     const n = labels.length;
-    const padLeft = 10, padRight = 34, padTop = 24, padBottom = 38;
+    const padLeft = 28, padRight = 34, padTop = 24, padBottom = 38; // margen para que la 1.ª etiqueta del eje no se corte
     const plotW = Math.max(w-padLeft-padRight, 20), plotH = Math.max(h-padTop-padBottom, 20);
 
     const nums = data.filter(v=>v!==null&&v!==undefined);
@@ -5505,19 +5552,13 @@ function pvIndicadoresRango(from, to){
     out['Metros Perforados'] = { plan:sumCol(pe,'METROS (PLAN)').sum, real:sumCol(dr,'Metros Perforados').sum, dir:'higher' };
     out['Utilización'] = { plan:avgNonZero(pe,'UTILIZACION PLAN (%)'), real:avgNonZero(pe,'UTILIZACION EJEC (%)'), dir:'higher' };
     out['Velocidad'] = { plan:avgNonZero(pe,'VELOC. PLAN (m/Hra)'), real:avgNonZero(pe,'VELOC. EJEC (m/Hr)'), dir:'higher' };
-    const planRecsAvail = DATA.planEjec.filter(r=> r['Gasto en perforacion']!==null || r['Gasto en Voladura']!==null);
-    const { min:cuMin, max:cuMax } = dateMinMax(planRecsAvail.map(r=>r[DATE_COL.planEjec]).filter(isDateVal));
-    if (cuMin && cuMax){
-      const ovFrom = from && from>cuMin ? from : cuMin;
-      const ovTo = to && to<cuMax ? to : cuMax;
-      if (ovFrom <= ovTo){
-        const peOv = applyDateFilter(DATA.planEjec, DATE_COL.planEjec, ovFrom, ovTo);
-        const drillOv = applyDateFilter(DATA.drilling, DATE_COL.drilling, ovFrom, ovTo);
-        const blastOv = applyDateFilter(DATA.blasting, DATE_COL.blasting, ovFrom, ovTo);
-        const tPlan = sumCol(peOv,'TON MINADO DIA (PLAN)').sum, tReal = sumCol(peOv,'TONELAJE MINADO MATERIAL INSITU DIA (EJECUTADO)').sum;
-        out['C.U. Voladura'] = { plan: tPlan ? sumCol(peOv,'Gasto en Voladura').sum/tPlan : null, real: tReal ? sumCol(blastOv,'GASTO DE EXPLOSIVO (US$)').sum/tReal : null, dir:'lower' };
-        out['C.U. Perforación'] = { plan: tPlan ? sumCol(peOv,'Gasto en perforacion').sum/tPlan : null, real: tReal ? sumCol(drillOv,'GASTO TOTAL PERFORACION (US$)').sum/tReal : null, dir:'lower' };
-      }
+    // C.U. igual que el Power BI: real de TODO el período elegido (gasto ÷ TM
+    // minadas ejecutadas) contra las metas fijas del Power BI.
+    const blastR = applyDateFilter(DATA.blasting, DATE_COL.blasting, from, to);
+    const tReal = sumCol(pe,'TONELAJE MINADO MATERIAL INSITU DIA (EJECUTADO)').sum;
+    if (tReal){
+      out['C.U. Voladura'] = { plan: PV_META_CU_VOL, real: sumCol(blastR,'GASTO DE EXPLOSIVO (US$)').sum/tReal, dir:'lower' };
+      out['C.U. Perforación'] = { plan: PV_META_CU_PERF, real: sumCol(dr,'GASTO TOTAL PERFORACION (US$)').sum/tReal, dir:'lower' };
     }
   }
   if (DATA.vib.length){
@@ -5840,6 +5881,11 @@ const PV_COLORES_INSUMO = { 'Emulsión':'#1E8FFF', 'Nitrato':'#21D39B', 'Diésel
 // tarjeta del Centro de Control. Con filtro de Proyecto el Plan (corporativo)
 // no es comparable: se muestra solo el real (mismo criterio que la tarjeta
 // anterior "Costo Explosivo / T": gasto de los proyectos elegidos / TM minadas).
+// Metas de costo unitario tomadas del Power BI "Centro de Control P&V"
+// (medidas 'Costo Perforación Plan $/t' = 0.060 y 'Costo Voladura Plan $/t'
+// = 0.235). El costo real es gasto ÷ TM minadas ejecutadas de TODO el
+// período elegido, igual que [Costo Perforación $/t] / [Costo Voladura $/t].
+const PV_META_CU_PERF = 0.060, PV_META_CU_VOL = 0.235;
 // Texto que explica por qué no hay costo unitario comparable: el plan de
 // costo ("Gasto en perforacion"/"Gasto en Voladura") solo existe en una
 // ventana del Excel y el C.U. se calcula dentro de esa ventana.
@@ -5850,21 +5896,12 @@ function pvVentanaCostoTxt(){
     : 'El Excel no trae plan de costo ("Gasto en perforacion" / "Gasto en Voladura").';
 }
 function pvCuVoladuraProd(f){
-  const planRecsAvail = DATA.planEjec.filter(r=> r['Gasto en perforacion']!==null || r['Gasto en Voladura']!==null);
-  const { min:cuMin, max:cuMax } = dateMinMax(planRecsAvail.map(r=>r[DATE_COL.planEjec]).filter(isDateVal));
-  if (!cuMin || !cuMax) return null;
-  const ovFrom = f.dateFrom && f.dateFrom>cuMin ? f.dateFrom : cuMin;
-  const ovTo = f.dateTo && f.dateTo<cuMax ? f.dateTo : cuMax;
-  if (ovFrom > ovTo) return null;
-  const peOv = applyDateFilter(DATA.planEjec, DATE_COL.planEjec, ovFrom, ovTo);
-  const blastOv = applyCategoryFilter(applyDateFilter(DATA.blasting, DATE_COL.blasting, ovFrom, ovTo), 'PROYECTO', f.proyecto);
-  const tPlan = sumCol(peOv,'TON MINADO DIA (PLAN)').sum, tReal = sumCol(peOv,'TONELAJE MINADO MATERIAL INSITU DIA (EJECUTADO)').sum;
-  const porProyecto = f.proyecto && f.proyecto.size>0;
-  return {
-    plan: (!porProyecto && tPlan) ? sumCol(peOv,'Gasto en Voladura').sum/tPlan : null,
-    real: tReal ? sumCol(blastOv,'GASTO DE EXPLOSIVO (US$)').sum/tReal : null,
-    peOv, blastOv, porProyecto,
-  };
+  const peOv = applyDateFilter(DATA.planEjec, DATE_COL.planEjec, f.dateFrom, f.dateTo);
+  const blastOv = applyCategoryFilter(applyDateFilter(DATA.blasting, DATE_COL.blasting, f.dateFrom, f.dateTo), 'PROYECTO', f.proyecto);
+  const tReal = sumCol(peOv,'TONELAJE MINADO MATERIAL INSITU DIA (EJECUTADO)').sum;
+  if (!tReal) return null;
+  const porProyecto = !!(f.proyecto && f.proyecto.size>0);
+  return { plan: porProyecto ? null : PV_META_CU_VOL, real: sumCol(blastOv,'GASTO DE EXPLOSIVO (US$)').sum/tReal, peOv, blastOv, porProyecto };
 }
 
 function ProChartCompact(v){ const a = Math.abs(v); return a>=1e6 ? (v/1e6).toFixed(2)+'M' : a>=1e3 ? (v/1e3).toFixed(1)+'k' : fmtNum(v,0); }
@@ -5873,8 +5910,8 @@ function pvTablaParticipacion(boxId, items, unidad){
   const box = document.getElementById(boxId); if (!box) return;
   const tot = items.reduce((a,x)=>a+x.value,0);
   box.innerHTML = tot ? `<table class="pv-table pv-table-sm">
-    <thead><tr><th>Insumo</th><th>Consumo</th><th>% Part.</th><th></th></tr></thead>
-    <tbody>${items.map(x=>`<tr title="${escapeHtml(x.label+' · '+(x.tip||''))}"><td class="b"><i class="pv-swatch" style="background:${x.color}"></i>${escapeHtml(PV_INSUMO_CORTO[x.label]||x.label)}</td><td>${pvInt(x.value)}</td><td>${fmtNum(x.value/tot*100,1)}%</td>
+    <thead><tr><th>Insumo</th><th>Consumo</th><th>Unidad</th><th>% Part.</th><th></th></tr></thead>
+    <tbody>${items.map(x=>`<tr title="${escapeHtml(x.label+' · '+(x.tip||''))}"><td class="b"><i class="pv-swatch" style="background:${x.color}"></i>${escapeHtml(PV_INSUMO_CORTO[x.label]||x.label)}</td><td>${pvInt(x.value)}</td><td>${escapeHtml(x.unit||unidad||'')}</td><td>${fmtNum(x.value/tot*100,1)}%</td>
       <td><div class="pv-cellbar"><div style="width:${Math.max(1,x.value/tot*100)}%;background:${x.color}"></div></div></td></tr>`).join('')}</tbody></table>`
     : '<p class="text-xs text-center py-6" style="color:var(--pv-faint)">Sin consumo registrado en el período.</p>';
 }
@@ -6161,7 +6198,11 @@ function renderExplosivosPro({ f, pePcRecs, blastPcRecs, drillPcRecs, agentesPcC
     ctx.lineWidth = th; ctx.strokeStyle = 'rgba(148,163,184,.16)'; ctx.beginPath(); ctx.arc(cx, cy, R-th/2, 0, Math.PI*2); ctx.stroke();
     ctx.strokeStyle = col; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(cx, cy, R-th/2, -Math.PI/2, -Math.PI/2 + Math.PI*2*Math.max(0.01, Math.min(1, pct/100))); ctx.stroke();
     ctx.fillStyle = p.text; ctx.font = `800 ${Math.max(14, Math.min(28, R*0.42))}px ${NUMF}`; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(pct.toFixed(1)+'%', cx, cy);
-    if (sub){ ctx.fillStyle = p.muted; ctx.font = `600 10px ${TXTF}`; ctx.textBaseline='top'; ctx.fillText(sub, cx, cy+R+5); }
+    if (sub){ ctx.fillStyle = p.muted; ctx.textBaseline='top'; let fs = 10; ctx.font = `600 ${fs}px ${TXTF}`;
+      while (fs>8 && ctx.measureText(sub).width > w-8){ fs -= 0.5; ctx.font = `600 ${fs}px ${TXTF}`; }
+      if (ctx.measureText(sub).width <= w-8) ctx.fillText(sub, cx, cy+R+5);
+      else { const parts = sub.split(' · '); const a = parts.slice(0, Math.ceil(parts.length/2)).join(' · '), b = parts.slice(Math.ceil(parts.length/2)).join(' · ');
+        ctx.fillText(a, cx, cy+R+3); ctx.fillText(b, cx, cy+R+3+fs+2); } }
     canvas.onmousemove = null;
   };
 
@@ -6232,10 +6273,19 @@ function renderExplosivosPro({ f, pePcRecs, blastPcRecs, drillPcRecs, agentesPcC
   };
 
   /* Barras agrupadas por período + líneas de meta horizontales */
+  // Etiqueta vertical para barras angostas (muchos meses): dentro de la barra
+  // desde la base; si la barra es muy baja, encima de ella.
+  function vLabel(ctx, txt, cx, yTop, yBase, colorIn, colorOut){
+    ctx.save(); ctx.font = `800 8px ${NUMF}`; const tw = ctx.measureText(txt).width;
+    const dentro = (yBase - yTop) >= tw + 6;
+    ctx.translate(cx, dentro ? yBase-3 : yTop-3); ctx.rotate(-Math.PI/2);
+    ctx.fillStyle = dentro ? colorIn : colorOut; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(txt, 0, 0.5); ctx.restore();
+  }
   PC.groupedRef = function(canvas, { labels, datasets, refs, fmt }){
     if (!labels || !labels.length) return PC.empty(canvas);
     const { ctx, w, h } = setup(canvas); const p = P();
-    const padL = 34, padR = 10, padT = 18, padB = 40, plotW = w-padL-padR, plotH = h-padT-padB;
+    const angosto = (w-44)/labels.length < 40; // muchos meses: etiquetas del eje inclinadas
+    const padL = 34, padR = 10, padT = 18, padB = angosto ? 58 : 40, plotW = w-padL-padR, plotH = h-padT-padB;
     let mx = 0; datasets.forEach(d=>d.data.forEach(v=>{ if (v!=null && v>mx) mx=v; })); (refs||[]).forEach(r=>{ if (r.value>mx) mx=r.value; });
     const sc = nice(0, mx*1.1, 5), Y = v => padT + plotH - (v/sc.max)*plotH;
     ctx.strokeStyle = p.grid; ctx.lineWidth = 1; ctx.fillStyle = p.muted; ctx.font = `500 9px ${TXTF}`;
@@ -6246,8 +6296,11 @@ function renderExplosivosPro({ f, pePcRecs, blastPcRecs, drillPcRecs, agentesPcC
       datasets.forEach((d,j)=>{ const v = d.data[i]; if (v==null) return; const x = x0+j*bw, y = Y(v);
         ctx.fillStyle = d.color; rrTop(ctx, x+1, y, bw-2, padT+plotH-y, 2); ctx.fill();
         if (slot >= 34){ ctx.fillStyle = p.text; ctx.font = `800 ${slot<56?8:9}px ${NUMF}`; ctx.textAlign='center'; ctx.textBaseline='bottom'; ctx.fillText(fmt(v), x+bw/2, y-2); }
+        else vLabel(ctx, fmt(v), x+bw/2, y, padT+plotH, '#FFFFFF', p.text);
         hits.push({ x, y, w:bw, h:padT+plotH-y, html:`<b>${esc(lab)}</b><br>${esc(d.label)}: ${fmt(v)}` }); });
-      ctx.fillStyle = p.muted; ctx.font = `600 9px ${TXTF}`; ctx.textAlign='center'; ctx.textBaseline='top'; ctx.fillText(lab, padL+slot*i+slot/2, padT+plotH+4);
+      ctx.fillStyle = p.muted; ctx.font = `600 9px ${TXTF}`;
+      if (angosto){ ctx.save(); ctx.translate(padL+slot*i+slot/2+3, padT+plotH+5); ctx.rotate(-Math.PI/4); ctx.textAlign='right'; ctx.textBaseline='middle'; ctx.fillText(lab, 0, 0); ctx.restore(); }
+      else { ctx.textAlign='center'; ctx.textBaseline='top'; ctx.fillText(lab, padL+slot*i+slot/2, padT+plotH+4); }
     });
     (refs||[]).forEach(r=>{ const yy = Y(r.value); ctx.save(); ctx.setLineDash([2,3]); ctx.strokeStyle = r.color; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(padL, yy); ctx.lineTo(w-padR, yy); ctx.stroke(); ctx.restore(); });
     const items = datasets.map(d=>({label:d.label, color:d.color})).concat((refs||[]).map(r=>({label:r.label, color:r.color})));
@@ -6261,7 +6314,8 @@ function renderExplosivosPro({ f, pePcRecs, blastPcRecs, drillPcRecs, agentesPcC
   PC.barLine = function(canvas, { labels, bars, barColors, barFmt, line, lineFmt, ref, refLabel, barLabel, lineLabel }){
     if (!labels || !labels.length || !bars.some(v=>v!=null)) return PC.empty(canvas);
     const { ctx, w, h } = setup(canvas); const p = P();
-    const padL = 34, padR = 40, padT = 24, padB = 40, plotW = w-padL-padR, plotH = h-padT-padB;
+    const angosto = (w-74)/labels.length < 40;
+    const padL = 34, padR = 40, padT = 24, padB = angosto ? 58 : 40, plotW = w-padL-padR, plotH = h-padT-padB;
     let mx = ref||0; bars.forEach(v=>{ if (v!=null && v>mx) mx=v; });
     const sc = nice(0, mx*1.2, 4), Y = v => padT + plotH - (v/sc.max)*plotH;
     const lv = line.filter(v=>v!=null); let l0 = lv.length?Math.min(...lv):0, l1 = lv.length?Math.max(...lv):1; const dl = (l1-l0)||Math.abs(l1)*0.2||0.1; l0 -= dl*1.2; l1 += dl*1.2;
@@ -6272,14 +6326,18 @@ function renderExplosivosPro({ f, pePcRecs, blastPcRecs, drillPcRecs, agentesPcC
     const n = labels.length, slot = plotW/n, bw = Math.min(70, slot*0.7), hits = [];
     labels.forEach((lab,i)=>{ const v = bars[i], cx = padL+slot*i+slot/2;
       if (v!=null){ const y = Y(v); ctx.fillStyle = barColors[i]||p.green; rrTop(ctx, cx-bw/2, y, bw, padT+plotH-y, 3); ctx.fill();
-        if (slot>=30){ ctx.fillStyle = p.text; ctx.font = `800 ${slot<50?8.5:10}px ${NUMF}`; ctx.textAlign='center'; ctx.textBaseline='bottom'; ctx.fillText(barFmt(v), cx, y-3); } }
-      ctx.fillStyle = p.muted; ctx.font = `600 9px ${TXTF}`; ctx.textAlign='center'; ctx.textBaseline='top'; ctx.fillText(lab, cx, padT+plotH+4);
+        if (slot>=30){ ctx.fillStyle = p.text; ctx.font = `800 ${slot<50?8.5:10}px ${NUMF}`; ctx.textAlign='center'; ctx.textBaseline='bottom'; ctx.fillText(barFmt(v), cx, y-3); }
+        else vLabel(ctx, barFmt(v), cx, y, padT+plotH, '#0B1A33', p.text); }
+      ctx.fillStyle = p.muted; ctx.font = `600 9px ${TXTF}`;
+      if (angosto){ ctx.save(); ctx.translate(cx+3, padT+plotH+5); ctx.rotate(-Math.PI/4); ctx.textAlign='right'; ctx.textBaseline='middle'; ctx.fillText(lab, 0, 0); ctx.restore(); }
+      else { ctx.textAlign='center'; ctx.textBaseline='top'; ctx.fillText(lab, cx, padT+plotH+4); }
       hits.push({ x:cx-slot/2, y:padT, w:slot, h:plotH, html:`<b>${esc(lab)}</b><br>${esc(barLabel||'')}: ${v==null?'—':barFmt(v)}<br>${esc(lineLabel||'')}: ${line[i]==null?'—':lineFmt(line[i])}` }); });
     if (ref!=null){ const yy = Y(ref); ctx.save(); ctx.setLineDash([2,3]); ctx.strokeStyle = p.red; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(padL, yy); ctx.lineTo(w-padR, yy); ctx.stroke(); ctx.restore(); if (refLabel){ ctx.font=`700 9px ${TXTF}`; const tw = ctx.measureText(refLabel).width; const lx = w-padR-tw; ctx.save(); ctx.setLineDash([2,3]); ctx.strokeStyle = p.red; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(lx-20, 7); ctx.lineTo(lx-5, 7); ctx.stroke(); ctx.restore(); ctx.fillStyle = p.red; ctx.textAlign='left'; ctx.textBaseline='middle'; ctx.fillText(refLabel, lx, 7); } }
     ctx.strokeStyle = p.blue2; ctx.lineWidth = 2; ctx.beginPath(); let st=false;
     line.forEach((v,i)=>{ if (v==null){ st=false; return; } const x = padL+slot*i+slot/2; if (!st){ ctx.moveTo(x, Y2(v)); st=true; } else ctx.lineTo(x, Y2(v)); }); ctx.stroke();
     line.forEach((v,i)=>{ if (v==null) return; const x = padL+slot*i+slot/2, y = Y2(v); ctx.fillStyle = p.blue; ctx.fillRect(x-3, y-3, 6, 6);
-      if (slot>=40){ const t = lineFmt(v); ctx.font = `800 9px ${NUMF}`; const tw = ctx.measureText(t).width; ctx.fillStyle = 'rgba(8,22,48,.82)'; ctx.fillRect(x-tw/2-4, y+6, tw+8, 13); ctx.fillStyle = '#EEF3FB'; ctx.textAlign='center'; ctx.textBaseline='top'; ctx.fillText(t, x, y+8); } });
+      if (slot>=40){ const t = lineFmt(v); ctx.font = `800 9px ${NUMF}`; const tw = ctx.measureText(t).width; ctx.fillStyle = 'rgba(8,22,48,.82)'; ctx.fillRect(x-tw/2-4, y+6, tw+8, 13); ctx.fillStyle = '#EEF3FB'; ctx.textAlign='center'; ctx.textBaseline='top'; ctx.fillText(t, x, y+8); }
+      else { const t = lineFmt(v); ctx.font = `800 7.5px ${NUMF}`; ctx.textAlign='center'; ctx.textBaseline='bottom'; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(8,22,48,.9)'; ctx.strokeText(t, x, y-5); ctx.fillStyle = '#CFE0FF'; ctx.fillText(t, x, y-5); } });
     const items = [{label:barLabel, color:p.green},{label:lineLabel, color:p.blue2}];
     ctx.font = `600 9.5px ${TXTF}`; let lx = padL + plotW/2 - 80; const ly = h-8; ctx.textBaseline='middle';
     items.forEach(it=>{ ctx.fillStyle = it.color; ctx.beginPath(); ctx.arc(lx+4, ly, 4, 0, Math.PI*2); ctx.fill(); ctx.fillStyle = p.muted; ctx.textAlign='left'; ctx.fillText(it.label, lx+11, ly); lx += 26 + ctx.measureText(it.label).width; });
@@ -6304,9 +6362,14 @@ function pvPct(v){ return v===null || v===undefined ? null : (Math.abs(v) <= 1.5
 function renderFragPro({ f, recs }){
   const pal = ProChart.colors();
   const fragM = mineralOnly(recs), fragD = desmonteOnly(recs);
-  const soloD = f.material && f.material.size && [...f.material].every(m=>String(m).trim().toUpperCase()==='D');
-  const base = soloD ? fragD : fragM, baseLbl = soloD ? 'Desmonte' : 'Mineral';
-  const p80 = sumCol(base,'P80 (pulg)').avg, meta = sumCol(base,'Target P80 (Pulg.)').avg;
+  // Igual que la página Fragmentación del Power BI: sin filtro de Material se
+  // usa TODO el material ([P80 ejecutado] = AVERAGE de todos los disparos) contra
+  // [P80 plan] = 3; con Material = D, Desmonte contra 8; con M, Mineral contra 3.
+  const matSel = f.material && f.material.size ? [...f.material].map(m=>String(m).trim().toUpperCase()) : [];
+  const soloD = matSel.length && matSel.every(m=>m==='D'), soloM = matSel.length && matSel.every(m=>m==='M');
+  const PV_P80_PLAN_M = 3, PV_P80_PLAN_D = 8;
+  const base = soloD ? fragD : soloM ? fragM : recs, baseLbl = soloD ? 'Desmonte' : soloM ? 'Mineral' : 'Todo el material';
+  const p80 = sumCol(base,'P80 (pulg)').avg, meta = soloD ? PV_P80_PLAN_D : PV_P80_PLAN_M;
   const dev = deviation(meta, p80), st = semaforoStatus(dev, 'lower');
   const colLito = pvFindCol(DATA.frag, /litolog/i), colGrue = pvFindCol(DATA.frag, /grues/i);
   const colFinos = DATA.frag.length && Object.prototype.hasOwnProperty.call(DATA.frag[0],'Finos < 0.50 pulg') ? 'Finos < 0.50 pulg' : pvFindCol(DATA.frag, /finos/i);
@@ -6314,20 +6377,27 @@ function renderFragPro({ f, recs }){
 
   // ---------- Fila 1: velocímetros, anillo, composición, desviación ----------
   const g1 = document.getElementById('pv_frag_g_m'), g2 = document.getElementById('pv_frag_g_d');
-  const pM = sumCol(fragM,'P80 (pulg)').avg, tM = sumCol(fragM,'Target P80 (Pulg.)').avg;
-  const pD = sumCol(fragD,'P80 (pulg)').avg, tD = sumCol(fragD,'Target P80 (Pulg.)').avg;
-  if (g1){ if (pM!==null) ProChart.gauge(g1, { value:pM, plan:tM, goodDirection:'lower', fmt:fmtP }); else ProChart.empty(g1, 'Sin registros de Mineral'); }
+  const tM = PV_P80_PLAN_M, pD = sumCol(fragD,'P80 (pulg)').avg, tD = PV_P80_PLAN_D;
+  // Estado como en el Power BI: cumplimiento = plan ÷ ejecutado; ≥ 100% en objetivo, ≥ 90% atención, si no crítico
+  const estado = (plan, real) => { if (real===null || !real) return ''; const c = plan/real; const [k,t] = c>=1 ? ['g','EN OBJETIVO'] : c>=0.9 ? ['o','ATENCIÓN'] : ['r','CRÍTICO']; return `<span class="${k}">● ${t}</span>`; };
+  const g1t = document.getElementById('pv_frag_g_m_t'); if (g1t) g1t.textContent = soloD ? 'P80 ejecutado vs plan — Desmonte' : soloM ? 'P80 ejecutado vs plan — Mineral' : 'P80 ejecutado vs plan';
+  if (g1){ if (p80!==null) ProChart.gauge(g1, { value:p80, plan:meta, goodDirection:'lower', fmt:fmtP }); else ProChart.empty(g1, 'Sin registros'); }
   if (g2){ if (pD!==null) ProChart.gauge(g2, { value:pD, plan:tD, goodDirection:'lower', fmt:fmtP }); else ProChart.empty(g2, 'Sin registros de Desmonte'); }
+  const s1 = document.getElementById('pv_frag_g_m_s'); if (s1) s1.innerHTML = estado(meta, p80);
+  const s2 = document.getElementById('pv_frag_g_d_s'); if (s2) s2.innerHTML = estado(tD, pD);
+  const s3 = document.getElementById('pv_frag_ring_s'); if (s3) s3.innerHTML = estado(meta, p80);
   const ring = document.getElementById('pv_frag_ring'), ringT = document.getElementById('pv_frag_ring_t');
-  if (ringT) ringT.textContent = `Cumplimiento P80 — ${baseLbl}`;
+  if (ringT) ringT.textContent = soloD || soloM ? `Cumplimiento P80 — ${baseLbl}` : 'Cumplimiento P80';
   if (ring){ const c = pvCumplimiento(meta, p80, 'lower'); if (c!==null) ProChart.ring(ring, { pct:c, status:st, sub:`Ejecutado ${fmtP(p80)}" · Meta ${fmtP(meta)}"` }); else ProChart.empty(ring); }
 
   const comp = document.getElementById('pv_frag_comp');
-  const finos = colFinos ? pvPct(sumCol(recs, colFinos).avg) : null, grue = colGrue ? pvPct(sumCol(recs, colGrue).avg) : null;
+  const colInter = pvFindCol(DATA.frag, /^0[.,]5\s*-\s*3/);
+  const finos = colFinos ? pvPct(sumCol(base, colFinos).avg) : null, grue = colGrue ? pvPct(sumCol(base, colGrue).avg) : null;
+  const inter = colInter ? pvPct(sumCol(base, colInter).avg) : (finos!==null && grue!==null ? Math.max(0,100-finos-grue) : null);
   if (comp){
     const items = [];
     if (finos!==null) items.push({ label:'Finos < 0.50"', value:finos, color:'#3BA3E8' });
-    if (finos!==null && grue!==null){ items.push({ label:'Intermedios 0.5–3.0"', value:Math.max(0,100-finos-grue), color:'#2F5FAE' }); items.push({ label:'Gruesos > 3.0"', value:grue, color:'#B8860B' }); }
+    if (finos!==null && grue!==null){ items.push({ label:'Intermedios 0.5–3.0"', value:inter, color:'#2F5FAE' }); items.push({ label:'Gruesos > 3.0"', value:grue, color:'#B8860B' }); }
     else if (finos!==null) items.push({ label:'Mayor a 0.50"', value:Math.max(0,100-finos), color:'#2F5FAE' });
     const cv = document.getElementById('pv_frag_comp_c'), lg = document.getElementById('pv_frag_comp_l');
     if (items.length){ ProChart.donutPct(cv, { items: items.map(x=>({ ...x, tip:`${fmtNum(x.value,1)}% promedio` })) });
@@ -6336,7 +6406,7 @@ function renderFragPro({ f, recs }){
   }
   const dv = document.getElementById('pv_frag_dev'), dvv = document.getElementById('pv_frag_dev_v'), dvs = document.getElementById('pv_frag_dev_s');
   if (dvv){ dvv.textContent = dev===null ? '—' : `${dev>=0?'+':''}${fmtNum(dev,1)} %`; dvv.style.color = ({ green:pal.green, orange:pal.amber, red:pal.red })[st] || pal.faint; }
-  if (dv){ if (dev!==null) ProChart.devBar(dv, { dev, lo:-20, hi:25, okMax:5, warnMax:15, refLabel:`${baseLbl} vs meta P80 (${fmtP(meta)} pulg)` }); else ProChart.empty(dv); }
+  if (dv){ if (dev!==null) ProChart.devBar(dv, { dev, lo:-20, hi:25, okMax:5, warnMax:15, refLabel:'' }); else ProChart.empty(dv); }
   if (dvs){
     const tot = recs.filter(r=>String(r['Alcanzó target?']||'').trim()!=='').length, si = recs.filter(r=>String(r['Alcanzó target?']).trim().toUpperCase()==='SI').length;
     dvs.innerHTML = tot ? `Disparos que alcanzaron su target: <b>${fmtNum(si/tot*100,1)}%</b> (${si} de ${tot})` : '';
@@ -6358,10 +6428,10 @@ function renderFragPro({ f, recs }){
   const ct = document.getElementById('pv_frag_lito_comp_t'); if (ct) ct.textContent = `Composición granulométrica por ${dimLbl}`;
   {
     const colLito = dimCol;
-    const grp = [...pvGroupBy(base, colLito).entries()].map(([l, rs])=>({ l, p80:sumCol(rs,'P80 (pulg)').avg, rs })).filter(x=>x.p80!==null).sort((a,b)=>b.p80-a.p80);
+    const grp = [...pvGroupBy(base, colLito).entries()].filter(([l])=>l && l!=='(Sin dato)').map(([l, rs])=>({ l, p80:sumCol(rs,'P80 (pulg)').avg, rs })).filter(x=>x.p80!==null).sort((a,b)=>b.p80-a.p80);
     if (lc){ if (grp.length) ProChart.hbarValue(lc, { labels:grp.map(x=>x.l), data:grp.map(x=>x.p80), colors:grp.map(x=> pvStatusColor(semaforoStatus(deviation(meta, x.p80),'lower'))), fmt:v=>fmtNum(v,2), axisFmt:v=>fmtNum(v,0), ref:meta, refLabel:`Meta ${fmtP(meta)}"` }); else ProChart.empty(lc); }
     if (cc){
-      const all = [...pvGroupBy(recs, colLito).entries()].map(([l, rs])=>{ const fi = colFinos ? pvPct(sumCol(rs,colFinos).avg) : null, gr = colGrue ? pvPct(sumCol(rs,colGrue).avg) : null; return { l, fi, gr }; }).filter(x=>x.fi!==null);
+      const all = [...pvGroupBy(base, colLito).entries()].filter(([l])=>l && l!=='(Sin dato)').map(([l, rs])=>{ const fi = colFinos ? pvPct(sumCol(rs,colFinos).avg) : null, gr = colGrue ? pvPct(sumCol(rs,colGrue).avg) : null; return { l, fi, gr }; }).filter(x=>x.fi!==null);
       if (all.length){
         const series = colGrue
           ? [{ label:'% Finos (<0.5")', color:'#2ECC71', data:all.map(x=>x.fi) }, { label:'% Gruesos (>3")', color:'#E8B86B', data:all.map(x=>x.gr||0) }, { label:'% Intermedios', color:'#2457D6', data:all.map(x=>Math.max(0,100-x.fi-(x.gr||0))) }]
@@ -6376,7 +6446,7 @@ function renderFragPro({ f, recs }){
   if (rk){
     const zm = new Map();
     for (const r of recs){ const k = [String(r['FASE']||'—').trim(), String(r['BANCO']||'—').trim(), String(r['MATERIAL']||'—').trim().toUpperCase()].join('|'); if (!zm.has(k)) zm.set(k, []); zm.get(k).push(r); }
-    const rows = [...zm.entries()].map(([k, rs])=>{ const [fa,ba,ma] = k.split('|'); const p = sumCol(rs,'P80 (pulg)').avg, t = sumCol(rs,'Target P80 (Pulg.)').avg; return { fa, ba, ma, p, t, d: deviation(t, p), n:rs.length }; })
+    const rows = [...zm.entries()].map(([k, rs])=>{ const [fa,ba,ma] = k.split('|'); const p = sumCol(rs,'P80 (pulg)').avg, t = ma==='D' ? PV_P80_PLAN_D : PV_P80_PLAN_M; return { fa, ba, ma, p, t, d: deviation(t, p), n:rs.length }; })
       .filter(x=>x.d!==null).sort((a,b)=>b.d-a.d);
     const ico = d => { const s = semaforoStatus(d,'lower'); return s==='red' ? '<span class="pv-dot r">▼</span>' : s==='orange' ? '<span class="pv-dot o">!</span>' : '<span class="pv-dot g">▲</span>'; };
     rk.innerHTML = rows.length ? `<table class="pv-table pv-table-sm"><thead><tr><th>Fase</th><th>Banco</th><th>Material</th><th>P80 real</th><th>Objetivo</th><th>Desv. P80</th><th></th></tr></thead>
@@ -6398,11 +6468,11 @@ function renderFragPro({ f, recs }){
         refs:[ tM!=null ? { value:tM, color:pal.red, label:`Plan Mineral ${fmtP(tM)}"` } : null, tD!=null ? { value:tD, color:'#C064E8', label:`Plan Desmonte ${fmtP(tD)}"` } : null ].filter(Boolean) });
     else ProChart.empty(md); }
   const ef = document.getElementById('pv_frag_ef'), eft = document.getElementById('pv_frag_ef_t');
-  if (eft) eft.textContent = `Eficiencia de voladura — P80 ${baseLbl.toLowerCase()} vs F.P. · ${per}`;
+  if (eft) eft.textContent = `Eficiencia de voladura — P80 vs F.P. · ${per}${soloD||soloM?' · '+baseLbl:''}`;
   if (ef){
     let bl = applyCategoryFilter(applyDateFilter(DATA.blasting, DATE_COL.blasting, f.dateFrom, f.dateTo), 'PROYECTO', f.proyecto);
-    const bS = soloD ? dS : mS;
-    const fpS = pvSplitBy(bl, DATE_COL.blasting, G).map(rs=>avgNonZero(rs,'F.P. (TEORICA)'));
+    const bS = pvSplitBy(base, DATE_COL.frag, G).map(rs=>sumCol(rs,'P80 (pulg)').avg);
+    const fpS = pvSplitBy(bl, DATE_COL.blasting, G).map(rs=>pvAvgPbi(rs,'F.P. (TEORICA)'));
     if (bS.some(v=>v!=null)) ProChart.barLine(ef, { labels:G.labels, bars:bS, barColors:bS.map(v=> v==null ? pal.faint : (meta!=null && v>meta ? pal.red : pal.green)),
       barFmt:v=>fmtNum(v,2), line:fpS, lineFmt:v=>fmtNum(v,2), ref:meta, refLabel: meta!=null ? `objetivo P80 = ${fmtP(meta)}"` : '', barLabel:'P80 (pulg)', lineLabel:'F.P. (kg/t)' });
     else ProChart.empty(ef);
@@ -6759,21 +6829,22 @@ function renderCostosPro({ f }){
   }
 
   // ---------- Ventana con plan de costo ----------
-  const planAvail = DATA.planEjec.filter(r=> r['Gasto en perforacion']!==null || r['Gasto en Voladura']!==null);
-  const { min:pMin, max:pMax } = dateMinMax(planAvail.map(r=>r[DATE_COL.planEjec]).filter(isDateVal));
+  // Igual que el Power BI (Costos - Indicadores / Puente / Tendencia): todo el
+  // período elegido, metas fijas 0.060 + 0.235 US$/t y presupuesto = meta ×
+  // tonelaje plan.
   let W = null;
-  if (pMin && pMax){
-    const wf = from > pMin ? from : pMin, wt = to < pMax ? to : pMax;
-    if (wf <= wt){
+  {
+    const wf = from, wt = to;
+    {
       const pe = applyDateFilter(DATA.planEjec, DATE_COL.planEjec, wf, wt), dr = applyDateFilter(DATA.drilling, DATE_COL.drilling, wf, wt), bl = applyDateFilter(DATA.blasting, DATE_COL.blasting, wf, wt);
       const tP = sumCol(pe,'TON MINADO DIA (PLAN)').sum, tR = sumCol(pe,'TONELAJE MINADO MATERIAL INSITU DIA (EJECUTADO)').sum;
-      const pP = sumCol(pe,'Gasto en perforacion').sum, pV = sumCol(pe,'Gasto en Voladura').sum;
+      const pP = PV_META_CU_PERF*tP, pV = PV_META_CU_VOL*tP;
       const rP = sumCol(dr,'GASTO TOTAL PERFORACION (US$)').sum, rV = sumCol(bl,'GASTO DE EXPLOSIVO (US$)').sum;
-      W = { wf, wt, pe, dr, bl, tP, tR, pP, pV, rP, rV, mP: tP ? pP/tP : null, mV: tP ? pV/tP : null, cP: tR ? rP/tR : null, cV: tR ? rV/tR : null };
+      W = { wf, wt, pe, dr, bl, tP, tR, pP, pV, rP, rV, mP: PV_META_CU_PERF, mV: PV_META_CU_VOL, cP: tR ? rP/tR : null, cV: tR ? rV/tR : null };
       W.meta = (W.mP??0)+(W.mV??0); W.real = (W.cP??0)+(W.cV??0); W.presu = pP+pV; W.gasto = rP+rV;
     }
   }
-  if (sub) sub.textContent = `Período ${fmtDate(from)} – ${fmtDate(to)}` + (W && (W.wf>from || W.wt<to) ? ` · comparación con meta solo ${fmtDate(W.wf)} – ${fmtDate(W.wt)} (ventana con plan de costo en el Excel)` : '');
+  if (sub) sub.textContent = `Período ${fmtDate(from)} – ${fmtDate(to)} · metas Power BI: perforación ${fmtNum(PV_META_CU_PERF,3)} + voladura ${fmtNum(PV_META_CU_VOL,3)} US$/t`;
 
   // ---------- Puente del costo unitario (meta → real) ----------
   const cb = document.getElementById('pv_cos_puente'), cbN = document.getElementById('pv_cos_puente_n');
@@ -6796,7 +6867,8 @@ function renderCostosPro({ f }){
   // ---------- Indicadores clave ----------
   const kb = document.getElementById('pv_cos_kpis');
   if (kb){
-    const st = (v, m) => (v===null || !m) ? 'gray' : semaforoStatus(deviation(m, v), 'lower');
+    // Mismo criterio que el Power BI (Costos - Indicadores): ✔ ≤ meta · ⚠ hasta +5% · ✖ > +5%
+    const st = (v, m) => (v===null || !m) ? 'gray' : v <= m ? 'green' : v <= m*1.05 ? 'orange' : 'red';
     const tile = (ic, t, v, u, dec, m, extra, cls) => { const s = st(v,m), d = (v!==null && m) ? (v-m)/m*100 : null;
       return `<div class="pv-ik-t pv-kt ${({green:'g',orange:'o',red:'r'})[s]||''} ${cls||''}"><div class="h"><span>${ic} ${t}</span>${({green:'<b class="g">✓</b>',orange:'<b class="o">⚠</b>',red:'<b class="r">✕</b>'})[s]||''}</div>
         <p class="v">${v===null?'—':fmtNum(v,dec)}<small>${u}</small></p><p class="s">${m?`Meta ${fmtNum(m,dec)} <span class="${d<=0?'g':'r'}">${d<=0?'▼ ':'▲ +'}${fmtNum(d,1)}%</span>`:''}${extra||''}</p></div>`; };
@@ -6830,7 +6902,7 @@ function renderCostosPro({ f }){
         const pe = applyDateFilter(DATA.planEjec, DATE_COL.planEjec, a, b), dr = applyDateFilter(DATA.drilling, DATE_COL.drilling, a, b), bl = applyDateFilter(DATA.blasting, DATE_COL.blasting, a, b);
         const tR = sumCol(pe,'TONELAJE MINADO MATERIAL INSITU DIA (EJECUTADO)').sum, tP = sumCol(pe,'TON MINADO DIA (PLAN)').sum;
         const p = tR ? sumCol(dr,'GASTO TOTAL PERFORACION (US$)').sum/tR : null, v = tR ? sumCol(bl,'GASTO DE EXPLOSIVO (US$)').sum/tR : null;
-        const meta = (tP && !sinMeta) ? (sumCol(pe,'Gasto en perforacion').sum + sumCol(pe,'Gasto en Voladura').sum)/tP : null;
+        const meta = PV_META_CU_PERF + PV_META_CU_VOL;
         return { mk, p, v, cu: (p===null&&v===null) ? null : (p??0)+(v??0), meta };
       });
       ProChart.stackMeta(cm, { labels: rows.map(r=>pvMesCorto(r.mk)), a: rows.map(r=>r.p), b: rows.map(r=>r.v), meta: rows.map(r=>r.meta), metaGlobal: Wm.meta,
@@ -6845,7 +6917,7 @@ function renderCostosPro({ f }){
         if (dia < dim && to >= new Date(ly, lm-1, 1)){
           const a = new Date(ly, lm-1, 1), pe = applyDateFilter(DATA.planEjec, DATE_COL.planEjec, a, new Date(ly, lm, 0, 23,59,59));
           const g = sumCol(applyDateFilter(DATA.drilling, DATE_COL.drilling, a, dMax),'GASTO TOTAL PERFORACION (US$)').sum + sumCol(applyDateFilter(DATA.blasting, DATE_COL.blasting, a, dMax),'GASTO DE EXPLOSIVO (US$)').sum;
-          const pr = g/dia*dim, presu = sumCol(pe,'Gasto en perforacion').sum + sumCol(pe,'Gasto en Voladura').sum, d = presu ? (pr-presu)/presu*100 : null;
+          const pr = g/dia*dim, presu = (PV_META_CU_PERF + PV_META_CU_VOL) * sumCol(pe,'TON MINADO DIA (PLAN)').sum, d = presu ? (pr-presu)/presu*100 : null;
           proy = `<div class="pv-side-b ${d===null?'':d<=0?'ok':'bad'}"><p class="t">📅 Proyección cierre ${PV_MES_CORTO[lm-1]} ${ly}</p><p class="v">${pvUsd(pr)}</p>
             <p class="s">${d===null?'sin presupuesto del mes':`<b class="${d<=0?'pos':'neg'}">${d<=0?'▼ ':'▲ +'}${fmtNum(d,1)}%</b> vs presupuesto ${pvUsd(presu)}`}</p><p class="s">Gasto a la fecha ${pvUsd(g)} · ${dia} de ${dim} días</p></div>`;
         }
@@ -6868,6 +6940,22 @@ function renderCostosPro({ f }){
    Componente dominante y frecuencia (Hz) se usan solo si la hoja trae esas
    columnas (se detectan por nombre); si no, se avisa — no se inventan.
    ====================================================================== */
+/* Puntos de monitoreo de vibraciones: solo existen 3 (indicación del
+   usuario 2026-12-04): EL TORO, COIGOBAMBA y SHIRACMACA. Las demás
+   escrituras (COYGOBAMBA, COIGBAMBA, El Toro, COLEGIO EL TORO…) son errores
+   de tipeo y se suman al punto correcto al cargar el Excel. */
+function pvPuntoMonitoreo(v){
+  if (v===null || v===undefined) return v;
+  const t = String(v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/\s+/g,' ').trim();
+  if (!t) return v;
+  if (/TORO/.test(t)) return 'EL TORO';
+  if (/^C[OU][IY]?G?[OU]?\s*BAMBA|^CO.{0,4}BAMBA/.test(t)) return 'COIGOBAMBA';
+  if (/^SH?[IY]RA/.test(t) || /MACA$/.test(t)) return 'SHIRACMACA';
+  return t;
+}
+function normalizarPuntosMonitoreo(recs){
+  (recs||[]).forEach(r=>{ Object.keys(r).forEach(k=>{ if (/^punto/i.test(k)) r[k] = pvPuntoMonitoreo(r[k]); }); });
+}
 function pvVibCols(){
   const keys = new Set(); DATA.vib.slice(0, 80).forEach(r=>Object.keys(r).forEach(k=>keys.add(k)));
   const all = [...keys], find = re => all.find(k=>re.test(k)) || null;
@@ -6878,7 +6966,22 @@ function pvVibCols(){
   const comp = all.filter(k=>/compon|dominan|direcc/i.test(k) && !/ppv|mm\/s/i.test(k)).find(esComp) || null;
   const esNum = k => { const v = DATA.vib.slice(0,200).map(r=>parseNumber(r[k])).filter(x=>x!==null); return v.length >= 5; };
   const hz = all.filter(k=>/(^|[^a-z])hz|frecuen/i.test(k)).find(esNum) || null;
-  return { comp, hz, punto: all.includes('PUNTO MONITOREO #1') ? 'PUNTO MONITOREO #1' : find(/punto/i) };
+  // Formato del Excel real (igual que el Power BI, medida "HTML Frecuencias
+  // Vibración"): PPV por componente en TRANS / VERT / LONG y su frecuencia en
+  // Fz Trans / Fz Vert / Fz Long (HZ). Por lectura, el dominante es el de
+  // mayor PPV y su frecuencia es la de ese componente.
+  const tlv = { T: find(/^trans/i), V: find(/^vert/i), L: find(/^long/i), fT: find(/^fz\s*trans/i), fV: find(/^fz\s*vert/i), fL: find(/^fz\s*long/i) };
+  const conTLV = tlv.T && tlv.V && tlv.L && [tlv.T,tlv.V,tlv.L].every(esNum);
+  return { comp: conTLV ? '__COMP' : comp, hz: conTLV ? '__HZ' : hz, tlv: conTLV ? tlv : null, punto: all.includes('PUNTO MONITOREO #1') ? 'PUNTO MONITOREO #1' : find(/punto/i) };
+}
+function pvVibTLV(recs, C){
+  if (!C.tlv) return recs;
+  const t = C.tlv;
+  return recs.map(r=>{ const T = parseNumber(r[t.T]), V = parseNumber(r[t.V]), L = parseNumber(r[t.L]);
+    if (T===null || V===null || L===null) return { ...r, __COMP:null, __HZ:null };
+    const c = (T>=V && T>=L) ? 'T' : (L>=V ? 'L' : 'V');
+    const hz = parseNumber(r[c==='T' ? t.fT : c==='L' ? t.fL : t.fV]);
+    return { ...r, __COMP: c, __HZ: hz }; });
 }
 function pvCompNorm(v){ const s = String(v||'').trim().toUpperCase(); if (!s) return null; if (s.startsWith('T')) return 'Transversal'; if (s.startsWith('L')) return 'Longitudinal'; if (s.startsWith('V')) return 'Vertical'; return s; }
 
@@ -6911,7 +7014,7 @@ function renderVibracionesPro({ f, recs }){
     const st = semaforoStatus(devP,'lower'), stMx = semaforoStatus((mx-lim)/lim*100,'lower');
     const scale = Math.max(mx, lim)*1.12, X = x => Math.min(100, x/scale*100);
     const lbl = { green:['g','En objetivo'], orange:['o','Atención'], red:['r','Alerta'] }[st];
-    const mesK = B.useDaily ? B.keys.slice(-8) : B.keys.slice(-6), mesL = mesK.map(B.label);
+    const mesK = B.useDaily ? B.keys.slice(-10) : B.keys.slice(-12), mesL = mesK.map(B.label);
     const mesV = mesK.map(k=>{ const i = B.keys.indexOf(k); const a = sumCol(S[i],col).avg; return a===null ? null : (a-lim)/lim*100; });
     const mxAbs = Math.max(10, ...mesV.filter(x=>x!==null).map(Math.abs));
     el.innerHTML = `
@@ -6924,7 +7027,7 @@ function renderVibracionesPro({ f, recs }){
       </div>
       <div class="pv-vr-bar"><div class="t"><div class="f ${({green:'g',orange:'o',red:'r'})[st]}" style="width:${X(avg)}%"></div><i class="pl" style="left:${X(lim)}%"><em>Plan ${fmtNum(lim,dec)}</em></i><i class="mx" style="left:${X(mx)}%"><em>Máx ${fmtNum(mx,dec)}</em></i></div></div>
       <p class="pv-vr-s">Mediciones sobre el plan: <b class="${over?'neg':'pos'}">${over}</b> de ${v.length} (${fmtNum(over/v.length*100,1)}%)</p>
-      <p class="pv-vr-s">Desviación % ${B.useDaily?'diaria':'mensual'} vs plan · últimos ${mesK.length} ${B.useDaily?'días':'meses'} (línea punteada = plan)</p>
+      <p class="pv-vr-s">Desviación % ${B.useDaily?'diaria':'mensual'} vs plan · ${mesK.length===B.keys.length ? (B.useDaily?'cada día del período':'cada mes del período') : 'últimos '+mesK.length+(B.useDaily?' días':' meses')} (línea punteada = plan)</p>
       <div class="pv-vr-m">${mesK.map((k,i)=>{ const d = mesV[i]; const hh = d===null ? 0 : Math.abs(d)/mxAbs*100;
         return `<div><div class="bx"><i></i>${d===null?'':`<u class="${d<=0?'g':'r'}" style="height:${Math.max(3,hh/2)}%;${d<=0?'top:50%':'bottom:50%'}"></u>`}</div><b class="${d===null?'':d<=0?'pos':'neg'}">${d===null?'—':(d>=0?'+':'')+fmtNum(d,0)+'%'}</b><span>${mesL[i]}</span></div>`; }).join('')}</div>`;
   };
@@ -6933,6 +7036,7 @@ function renderVibracionesPro({ f, recs }){
 
   // ---------- Componente, frecuencia y punto de monitoreo ----------
   const C = pvVibCols();
+  recs = pvVibTLV(recs, C);
   const cb = document.getElementById('pv_vib_comp');
   if (cb){
     if (C.comp){
@@ -7069,7 +7173,7 @@ function pvOperadoresData(act){
       if (tipoActividadEfectivo(r)==='Perforación' && isDateVal(r['Fecha']) && r['Equipo']){ const k = dayKey(r['Fecha'])+'|'+pvEqKey(r['Equipo']); if (!horasPerfDiaEq.has(k)) horasPerfDiaEq.set(k, new Map()); const mm = horasPerfDiaEq.get(k); mm.set('', (mm.get('')||0)+dif); }
       continue;
     }
-    const st = get(op), t = tipoActividadEfectivo(r), turno = String(r['Turno']||'').trim(), eq = String(r['Equipo']||'').trim();
+    const st = get(op), t = tipoActividadEfectivo(r), turno = String(r['Turno']||'').trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^./, c=>c.toUpperCase()), eq = String(r['Equipo']||'').trim();
     st.hT += dif;
     if (isDateVal(r['Fecha'])) st.guardias.add(dayKey(r['Fecha'])+'|'+turno);
     if (turno){ st.turnos[turno] = st.turnos[turno] || { hT:0, hP:0 }; st.turnos[turno].hT += dif; }
@@ -7121,7 +7225,7 @@ function renderOperadoresPro({ act }){
   const D = sinAct ? { filas:[], fl:{}, turnosFlota:{}, F:{} } : pvOperadoresData(act);
   try { renderOperadoresAceros(act, D); } catch(e){ console.error('Aceros por operador:', e); }
   const { filas, fl } = D;
-  const NIV = { alto:['g','✓ Alto'], estandar:['o','• Estándar'], acompanar:['r','▲ Acompañar'], temporada:['n','◐ Temporada'], n:['n','—'] };
+  const NIV = { alto:['g','✓ Alto'], estandar:['o','• Estándar'], acompanar:['r','▲ Acompañar'], temporada:['n','Temporada'], n:['n','—'] };
   const empty = msg => `<p class="text-xs text-center py-6" style="color:var(--pv-faint)">${msg}</p>`;
   const actR = sinAct ? null : dateMinMax(DATA.actividades.map(r=>r[DATE_COL.actividades]).filter(isDateVal));
   const msg = sinAct ? 'Hoja ACTIVIDADES no disponible — es la única que registra al operador.'
@@ -7134,11 +7238,11 @@ function renderOperadoresPro({ act }){
   const tb = document.getElementById('pv_ope_tiempo'), tf = document.getElementById('pv_ope_tiempo_f');
   if (tf) tf.textContent = fl.pctP!=null ? `Flota ${fmtNum(fl.pctP,0)}% perforando · ${fl.mG==null?'—':fmtNum(fl.mG,0)} m/guardia` : '';
   if (tb) tb.innerHTML = filas.length ? `<table class="pv-table pv-table-sm pv-tope"><thead><tr><th>#</th><th>Operador</th><th>Distribución del tiempo registrado</th><th>% perf. vs flota</th><th>P</th><th>m / guardia</th><th>Demora operativa principal</th></tr></thead>
-    <tbody>${filas.map(x=>`<tr><td>${x.rank}</td><td class="b">${escapeHtml(x.op)}${x.temporada?' ◐':''}</td>
+    <tbody>${filas.map(x=>`<tr><td>${x.rank}</td><td class="b" title="${escapeHtml(x.op)}">${escapeHtml(x.op)}</td>
       <td><div class="pv-dist"><u class="p" style="width:${x.pctP}%">${x.pctP>=12?fmtNum(x.pctP,0)+'%':''}</u><u class="o" style="width:${x.pctO}%">${x.pctO>=8?fmtNum(x.pctO,0)+'%':''}</u><u class="n" style="width:${x.pctN}%">${x.pctN>=12?fmtNum(x.pctN,0)+'%':''}</u></div></td>
       <td class="b ${x.dPP===null?'':x.dPP>=0?'pos':'neg'}">${x.dPP===null?'—':(x.dPP>=0?'+':'')+fmtNum(x.dPP,1)+' pp'}</td><td>${idx(x.P)}</td>
       <td class="b ${x.mG!==null&&fl.mG?(x.mG>=fl.mG?'pos':'neg'):''}">${x.mG===null?'—':fmtNum(x.mG,0)}</td>
-      <td class="l">${x.causa?`${escapeHtml(x.causa.k)} <b class="warn">${fmtNum(x.causa.hg,1)} h/guardia</b>`:'—'}</td></tr>`).join('')}</tbody></table>` : empty(msg);
+      <td class="l" title="${x.causa?escapeHtml(x.causa.k):''}">${x.causa?`<b class="warn">${fmtNum(x.causa.hg,1)} h/g</b> ${escapeHtml(x.causa.k)}`:'—'}</td></tr>`).join('')}</tbody></table>` : empty(msg);
 
   // ---------- Indicadores clave ----------
   const kb = document.getElementById('pv_ope_kpis');
@@ -7151,7 +7255,7 @@ function renderOperadoresPro({ act }){
       const t = (ic, tit, v, s, cls) => `<div class="pv-ik-t pv-kt ${cls}"><div class="h"><span>${ic} ${tit}</span></div><p class="v">${v}</p><p class="s">${s}</p></div>`;
       kb.innerHTML = t('✓','Alto rendimiento', `<span class="pos">${n('alto')}</span>`, `de ${eval_.length} operadores · puntaje ≥ 105`, 'g')
         + t('•','En estándar', `<span class="warn">${n('estandar')}</span>`, 'puntaje 95 – 105', 'o')
-        + t('▲','Requieren acompañamiento', `<span class="neg">${n('acompanar')}</span>`, 'puntaje < 95 · sin ◐ temporada', 'r')
+        + t('▲','Requieren acompañamiento', `<span class="neg">${n('acompanar')}</span>`, 'puntaje < 95 · sin los de temporada', 'r')
         + t('🏆','Mejor operador', `<span style="font-size:15px">${escapeHtml(best.op)}</span>`, `Puntaje <b class="pos">${best.score===null?'—':fmtNum(best.score,0)}</b>`, 'g')
         + t('⏱','% perforando día | noche', `☀ ${tD&&tD.hT?fmtNum(tD.hP/tD.hT*100,0)+'%':'—'} <span style="color:var(--pv-faint)">|</span> ☾ ${tN&&tN.hT?fmtNum(tN.hP/tN.hT*100,0)+'%':'—'}`, 'del tiempo registrado por turno', '')
         + t('📏','Metros por guardia (flota)', `${fl.mG==null?'—':fmtNum(fl.mG,0)} m`, `${pvInt(D.F.m)} m · ${pvInt(D.F.g)} guardias (estimado)`, '');
@@ -7171,7 +7275,7 @@ function renderOperadoresPro({ act }){
   // ---------- Ranking de operadores ----------
   const rk = document.getElementById('pv_ope_ranking');
   if (rk) rk.innerHTML = filas.length ? `<table class="pv-table pv-table-sm"><thead><tr><th>#</th><th>Operador</th><th>Grupo</th><th>Metros</th><th>Taladros</th><th>Guardias</th><th>Horas</th><th>m/guardia</th><th>Puntaje</th><th>P</th><th>U</th><th>Q</th><th>A mejorar</th><th>Nivel</th></tr></thead>
-    <tbody>${filas.map(x=>`<tr><td>${x.rank}</td><td class="b l">${escapeHtml(x.op)}${x.temporada?' ◐':''}</td><td><span class="pv-tag ${x.grupo==='Pre-corte'?'pc':''}">${x.grupo==='Pre-corte'?'PC':'PROD'}</span></td>
+    <tbody>${filas.map(x=>`<tr><td>${x.rank}</td><td class="b l">${escapeHtml(x.op)}</td><td><span class="pv-tag ${x.grupo==='Pre-corte'?'pc':''}">${x.grupo==='Pre-corte'?'PC':'PROD'}</span></td>
       <td>${pvInt(x.m)}</td><td>${pvInt(x.tal)}</td><td>${x.g}</td><td>${pvInt(x.hT)}</td><td class="b">${x.mG===null?'—':fmtNum(x.mG,0)}</td>
       <td><div class="pv-cellbar-v"><div class="pv-cellbar sm" style="position:relative"><div style="width:${x.score===null?0:Math.min(100,x.score/1.5)}%;background:${x.score>=105?'var(--pv-green)':x.score>=95?'var(--pv-amber)':'var(--pv-red)'}"></div><i class="mk" style="left:66.7%"></i></div><b>${x.score===null?'—':fmtNum(x.score,0)}</b></div></td>
       <td>${idx(x.P)}</td><td>${idx(x.U)}</td><td>${idx(x.Q)}</td><td class="neg">▼ ${x.mejorar}</td><td class="b ${({g:'pos',o:'warn',r:'neg',n:''})[NIV[x.nivel][0]]}">${NIV[x.nivel][1]}</td></tr>`).join('')}</tbody></table>` : empty(msg);
@@ -7264,7 +7368,7 @@ function renderOperadoresAceros(act, D){
       ${t('Trazabilidad de broca', colSer && perfEv ? fmtNum(perfSer/perfEv*100,1)+'%' : '—', colSer ? 'perforaciones con serial' : 'ACTIVIDADES no trae serial')}
     </div>
     <table class="pv-table pv-table-sm"><thead><tr><th>Operador</th><th>Metros</th>${colSer?'<th>Brocas</th><th>m/broca</th>':''}<th>Cambios</th><th>Camb./1,000 m</th><th>Índice aceros</th></tr></thead>
-    <tbody>${filas.map(f=>`<tr><td class="b l">${escapeHtml(f.op)}${f.temporada?' ◐':''}</td><td>${pvInt(f.m)}</td>${colSer?`<td>${f.brocas}</td><td class="b ${f.mB!==null&&aB?(f.mB>=aB?'pos':'neg'):''}">${f.mB===null?'—':pvInt(f.mB)}</td>`:''}<td>${f.cambios}</td>
+    <tbody>${filas.map(f=>`<tr><td class="b l">${escapeHtml(f.op)}</td><td>${pvInt(f.m)}</td>${colSer?`<td>${f.brocas}</td><td class="b ${f.mB!==null&&aB?(f.mB>=aB?'pos':'neg'):''}">${f.mB===null?'—':pvInt(f.mB)}</td>`:''}<td>${f.cambios}</td>
       <td class="b ${f.c1000!==null&&aC?(f.c1000<=aC?'pos':'neg'):''}">${f.c1000===null?'—':fmtNum(f.c1000,1)}</td>
       <td><div class="pv-cellbar-v"><div class="pv-cellbar sm" style="position:relative"><div style="width:${f.idx===null?0:Math.min(100,f.idx/1.6)}%;background:${f.idx>=105?'var(--pv-green)':f.idx>=95?'var(--pv-amber)':'var(--pv-red)'}"></div><i class="mk" style="left:62.5%"></i></div><b class="${f.idx===null?'':f.idx>=105?'pos':f.idx>=95?'warn':'neg'}">${f.idx===null?'—':fmtNum(f.idx,0)}</b></div></td></tr>`).join('')}</tbody></table>
     <p class="pv-card-sub" style="white-space:normal;margin-top:4px">Índice = ${colSer?'50% m por broca + 50% ':''}cambios de accesorios por 1,000 m (100 = promedio de operadores). Metros estimados (reparto por horas de perforación). Usar como seguimiento, no como sanción.${colSer?'':' Para brocas por operador, ACTIVIDADES necesita una columna con el serial de la broca.'}</p>`;
@@ -7278,13 +7382,15 @@ function renderVoladuraPro({ f, peRecs, blastRecs, kpiId }){
   const per = G.porSemana ? 'por semana' : 'por mes';
   const porProyecto = f.proyecto && f.proyecto.size>0;
   let fragRecs = applyCategoryFilter(applyDateFilter(DATA.frag, DATE_COL.frag, f.dateFrom, f.dateTo), 'PROYECTO', f.proyecto);
-  const fragMin = mineralOnly(fragRecs);
+  // P80 igual que la página Voladura del Power BI: [P80 ejecutado] = promedio
+  // de todos los disparos (mineral y desmonte) y [P80 plan] = 3.0 fijo.
+  const fragMin = fragRecs;
   const tonMinado = tonMinadoEjecSum(peRecs);
   const blastS = pvSplit(blastRecs, DATE_COL.blasting, B), peS = pvSplit(peRecs, DATE_COL.planEjec, B), fragS = pvSplit(fragMin, DATE_COL.frag, B);
 
   // ---------- Tarjetas KPI ----------
   const kpi = document.getElementById(kpiId);
-  const p80Plan = sumCol(fragMin,'Target P80 (Pulg.)').avg;
+  const p80Plan = 3.0; // medida [P80 plan] del Power BI
   // Fuera de la ventana con plan de costo: se muestra solo el real, con la
   // misma fórmula (gasto de explosivo ÷ TM minadas ejecutadas) que usa Costos.
   let cu = pvCuVoladuraProd(f);
@@ -7293,15 +7399,15 @@ function renderVoladuraPro({ f, peRecs, blastRecs, kpiId }){
   if (cu){
     const cpe = pvSplit(cu.peOv, DATE_COL.planEjec, B), cbl = pvSplit(cu.blastOv, DATE_COL.blasting, B);
     cu.serieReal = cpe.map((pe,i)=>{ const t = sumCol(pe,'TONELAJE MINADO MATERIAL INSITU DIA (EJECUTADO)').sum; return t ? sumCol(cbl[i],'GASTO DE EXPLOSIVO (US$)').sum/t : null; });
-    cu.seriePlan = (cu.porProyecto || cu.soloReal) ? cu.serieReal.map(()=>null) : cpe.map(pe=>{ const t = sumCol(pe,'TON MINADO DIA (PLAN)').sum; return t ? sumCol(pe,'Gasto en Voladura').sum/t : null; });
+    cu.seriePlan = cu.serieReal.map(v=> (cu.plan==null || v==null) ? null : cu.plan); // meta fija del Power BI
     const gpe = pvSplitBy(cu.peOv, DATE_COL.planEjec, G), gbl = pvSplitBy(cu.blastOv, DATE_COL.blasting, G);
     cu.gReal = gpe.map((pe,i)=>{ const t = sumCol(pe,'TONELAJE MINADO MATERIAL INSITU DIA (EJECUTADO)').sum; return t ? sumCol(gbl[i],'GASTO DE EXPLOSIVO (US$)').sum/t : null; });
-    cu.gPlan = (cu.porProyecto || cu.soloReal) ? cu.gReal.map(()=>null) : gpe.map(pe=>{ const t = sumCol(pe,'TON MINADO DIA (PLAN)').sum; return t ? sumCol(pe,'Gasto en Voladura').sum/t : null; });
+    cu.gPlan = cu.gReal.map(v=> (cu.plan==null || v==null) ? null : cu.plan);
   }
-  const fpSerie = blastS.map(r=> avgNonZero(r,'F.P. (TEORICA)'));
+  const fpSerie = blastS.map(r=> pvAvgPbi(r,'F.P. (TEORICA)'));
   const p80Serie = fragS.map(r=> sumCol(r,'P80 (pulg)').avg);
   const blastG = pvSplitBy(blastRecs, DATE_COL.blasting, G), fragG = pvSplitBy(fragMin, DATE_COL.frag, G), peG = pvSplitBy(peRecs, DATE_COL.planEjec, G);
-  const fpG = blastG.map(r=> avgNonZero(r,'F.P. (TEORICA)')), p80G = fragG.map(r=> sumCol(r,'P80 (pulg)').avg);
+  const fpG = blastG.map(r=> pvAvgPbi(r,'F.P. (TEORICA)')), p80G = fragG.map(r=> sumCol(r,'P80 (pulg)').avg);
   // TM roto: sin filtro de proyecto = Plan vs Ejec. (igual que el Centro de
   // Control); con filtro = hoja TON ROTO de esos proyectos, sin plan.
   let tr;
@@ -7321,19 +7427,15 @@ function renderVoladuraPro({ f, peRecs, blastRecs, kpiId }){
     if (!DATA.blasting.length){
       kpi.innerHTML = '<div class="col-span-full text-sm text-slate-400 py-4 text-center">Hoja "Blasting" no disponible.</div>';
     } else {
-      if (DATA.frag.length) pvTile(kpi, { icon:'🪨', title:'P80 ejecutado (Mineral)', short:'P80 ejecutado', unit:'pulg', planVal:p80Plan, realVal:sumCol(fragMin,'P80 (pulg)').avg, decimals:2, goodDirection:'lower', spark:p80Serie });
-      pvTile(kpi, { icon:'💥', title:'Factor de potencia (F.P. teórica)', short:'Factor potencia', unit:'kg/t', planVal:PV_META_FP, realVal:avgNonZero(blastRecs,'F.P. (TEORICA)'), decimals:2, goodDirection:'lower', planLabel:'Meta',
+      if (DATA.frag.length) pvTile(kpi, { icon:'🪨', title:'P80 ejecutado (todos los disparos, como el Power BI)', short:'P80 ejecutado', unit:'pulg', planVal:p80Plan, realVal:sumCol(fragMin,'P80 (pulg)').avg, decimals:2, goodDirection:'lower', spark:p80Serie });
+      pvTile(kpi, { icon:'💥', title:'Factor de potencia (F.P. teórica)', short:'Factor potencia', unit:'kg/t', planVal:PV_META_FP, realVal:pvAvgPbi(blastRecs,'F.P. (TEORICA)'), decimals:2, goodDirection:'lower', planLabel:'Meta',
         note:'Meta 0.30 tomada de tu Power BI', spark:fpSerie });
-      if (cu) pvTile(kpi, { icon:'💰', title:'C.U. Voladura', short:'C.U Voladura', unit:'US$/t', planVal:cu.plan, realVal:cu.real, decimals:3, goodDirection:'lower',
+      if (cu) pvTile(kpi, { icon:'💰', title:'C.U. Voladura', short:'C.U Voladura', unit:'US$/t', planVal:cu.plan, planLabel:'Meta', realVal:cu.real, decimals:3, goodDirection:'lower',
         note: cu.soloReal ? 'Fuera del rango con plan de costo del Excel: solo real.' : cu.porProyecto ? 'Con filtro de proyecto el plan corporativo no es comparable: solo real.' : '', spark:cu.serieReal });
-      if (DATA.planEjec.length || tr.deTonRoto) pvTile(kpi, { icon:'⛰️', title:'Tonelaje roto', short:'TM Roto', unit:'t', planVal:tr.plan, realVal:tr.real, decimals:0,
-        note: tr.deTonRoto ? 'Con filtro de proyecto: hoja TON ROTO, sin plan por proyecto.' : '', spark:tr.sReal });
       pvTile(kpi, { icon:'🧨', title:'Total explosivo', short:'Total explosivo', unit:'kg', planVal:null, realVal:sumCol(blastRecs,'TOTAL EXPLOSIVO (Kg)').sum, decimals:0,
         spark: pvSerieSum(blastRecs, DATE_COL.blasting, 'TOTAL EXPLOSIVO (Kg)', B) });
-      pvTile(kpi, { icon:'🕳️', title:'Explosivo por taladro', short:'Kg / taladro', unit:'kg/tal', planVal:null, realVal:avgNonZero(blastRecs,'KILOS POR TALADRO'), decimals:1,
-        spark: pvSerieAvg(blastRecs, DATE_COL.blasting, 'KILOS POR TALADRO', B) });
-      pvTile(kpi, { icon:'⚖️', title:'Kg explosivo por tonelada minada', short:'Kg expl. / t', unit:'kg/t', planVal:null, realVal: tonMinado ? sumCol(blastRecs,'TOTAL EXPLOSIVO (Kg)').sum/tonMinado : null, decimals:3,
-        spark: blastS.map((r,i)=>{ const t = sumCol(peS[i], TON_MINADO_EJEC_COL).sum; return t ? sumCol(r,'TOTAL EXPLOSIVO (Kg)').sum/t : null; }) });
+      pvTile(kpi, { icon:'🕳️', title:'Explosivo por taladro', short:'Kg / taladro', unit:'kg/tal', planVal:null, realVal:pvAvgPbi(blastRecs,'KILOS POR TALADRO'), decimals:2,
+        spark: blastS.map(r=>pvAvgPbi(r,'KILOS POR TALADRO')) });
       pvTile(kpi, { icon:'💵', title:'Gasto de voladura (explosivo)', short:'Gasto voladura', unit:'US$', planVal:null, realVal:sumCol(blastRecs,'GASTO DE EXPLOSIVO (US$)').sum, decimals:0,
         spark: pvSerieSum(blastRecs, DATE_COL.blasting, 'GASTO DE EXPLOSIVO (US$)', B) });
     }
@@ -7345,7 +7447,7 @@ function renderVoladuraPro({ f, peRecs, blastRecs, kpiId }){
   if (cFp80){
     const pts = G.keys.map((k,i)=>({ label:G.labels[i], x:fpG[i], y:p80G[i] })).filter(q=>q.x!=null && q.y!=null)
       .map(q=>({ ...q, color: color2(q.x<=PV_META_FP, p80Plan==null || q.y<=p80Plan) }));
-    if (pts.length) ProChart.scatterRef(cFp80, { points:pts, xRef:PV_META_FP, yRef:p80Plan, xLabel:'Factor de potencia (kg/t)', yLabel:'P80 mineral (pulg)',
+    if (pts.length) ProChart.scatterRef(cFp80, { points:pts, xRef:PV_META_FP, yRef:p80Plan, xLabel:'Factor de potencia (kg/t)', yLabel:'P80 (pulg)',
       xRefLabel:`F.P meta ${fmtNum(PV_META_FP,2)}`, yRefLabel: p80Plan!=null ? `P80 meta ${fmtNum(p80Plan,1)}"` : '', fmtX:v=>fmtNum(v,2), fmtY:v=>fmtNum(v,1) });
     else ProChart.empty(cFp80, 'Sin F.P. y P80 en los mismos períodos');
   }
@@ -7363,8 +7465,19 @@ function renderVoladuraPro({ f, peRecs, blastRecs, kpiId }){
   ['pv_vol_acc_nota','pv_vol_ins_nota'].forEach(id=>{ const el = document.getElementById(id); if (el) el.textContent = notaCons; });
   const mk = list => list.map(a=>({ label:a.label, unit:a.unit, value:sumCol(peRecs, a.ejec).sum, plan:sumCol(peRecs, a.plan).sum, color:PV_COLORES_INSUMO[a.label]||pal.blue }))
     .filter(x=>x.value>0).sort((a,b)=>b.value-a.value).map(x=>({ ...x, tip:`Plan ${pvInt(x.plan)} ${x.unit} · Real ${pvInt(x.value)} ${x.unit}` }));
-  const acc = mk(AGENTES_VOLADURA.filter(a=>a.unit==='und'));
-  const ins = mk(AGENTES_VOLADURA.filter(a=>a.unit==='kg'));
+  // Igual que el Power BI ('Consumo Accesorio Seleccionado' / 'Consumo Insumo
+  // Seleccionado'): columnas de la hoja Blasting, por eso SÍ responden al
+  // filtro Proyecto. Si la hoja no trae esas columnas, se usa Plan vs Ejec.
+  const bKeys = new Set(); DATA.blasting.slice(0,60).forEach(r=>Object.keys(r).forEach(k=>bKeys.add(k)));
+  const bCol = re => [...bKeys].find(k=>re.test(k)) || null;
+  const desdeBlasting = defs => defs.map(([label, re, unit, color])=>{ const c = bCol(re); return c ? { label, unit, color, value: sumCol(blastRecs, c).sum } : null; })
+    .filter(x=>x && x.value>0).sort((a,b)=>b.value-a.value).map(x=>({ ...x, tip:`${pvInt(x.value)} ${x.unit}` }));
+  let acc = desdeBlasting([['Booster',/^booster/i,'und','#3D5AFE'],['Detonador Electrónico',/^electr[oó]nico/i,'und','#E5484D'],['Taponex',/^taponex/i,'und','#21D39B']]);
+  let ins = desdeBlasting([['Emulsión',/^emulsion \(kg\)/i,'kg','#1E8FFF'],['Nitrato Prillex',/^nitrato/i,'kg','#21D39B'],['Diesel',/^diesel/i,'kg','#E5484D'],['Kallpex',/^kallpex/i,'kg','#F2D21B'],['Aceite Residual',/^aceite/i,'kg','#9AA6B8'],['Gasificante',/^gasificante/i,'kg','#8B7CF6']]);
+  const deBlasting = acc.length || ins.length;
+  if (!acc.length) acc = mk(AGENTES_VOLADURA.filter(a=>a.unit==='und'));
+  if (!ins.length) ins = mk(AGENTES_VOLADURA.filter(a=>a.unit==='kg'));
+  if (deBlasting) ['pv_vol_acc_nota','pv_vol_ins_nota'].forEach(id=>{ const el = document.getElementById(id); if (el) el.textContent = 'Producción · hoja Blasting · consumo real del período'; });
   const tot = list => list.reduce((a,x)=>a+x.value,0);
   const cAcc = document.getElementById('pv_vol_acc_donut'); if (cAcc) ProChart.donutPct(cAcc, { items:acc, centerLabel: acc.length ? ProChartCompact(tot(acc)) : '', centerSub:'und' });
   const cIns = document.getElementById('pv_vol_ins_donut'); if (cIns) ProChart.donutPct(cIns, { items:ins, centerLabel: ins.length ? ProChartCompact(tot(ins)) : '', centerSub:'kg' });
@@ -7404,8 +7517,8 @@ function renderVoladuraPro({ f, peRecs, blastRecs, kpiId }){
     const fragPorProy = pvGroupBy(fragMin, 'PROYECTO');
     const rows = [...pvGroupBy(blastRecs, 'PROYECTO').entries()].map(([proj, recs])=>{
       const fr = fragPorProy.get(proj) || [];
-      return { proj, gasto:sumCol(recs,'GASTO DE EXPLOSIVO (US$)').sum, kgTal:avgNonZero(recs,'KILOS POR TALADRO'), fp:avgNonZero(recs,'F.P. (TEORICA)'),
-        p80:sumCol(fr,'P80 (pulg)').avg, p80Plan:sumCol(fr,'Target P80 (Pulg.)').avg };
+      return { proj, gasto:sumCol(recs,'GASTO DE EXPLOSIVO (US$)').sum, kgTal:pvAvgPbi(recs,'KILOS POR TALADRO'), fp:pvAvgPbi(recs,'F.P. (TEORICA)'),
+        p80:sumCol(fr,'P80 (pulg)').avg, p80Plan:3.0 };
     }).sort((a,b)=>b.gasto-a.gasto);
     const maxG = rows.reduce((m,r)=>Math.max(m,r.gasto),0) || 1;
     const fpMax = Math.max(PV_META_FP*1.5, ...rows.map(r=>r.fp||0));
@@ -7415,7 +7528,7 @@ function renderVoladuraPro({ f, peRecs, blastRecs, kpiId }){
       return `<span class="pv-pill ${({green:'g',orange:'o',red:'r'})[st]||'n'}" title="Plan ${r.p80Plan==null?'—':fmtNum(r.p80Plan,2)}">${fmtNum(r.p80,2)}</span>`;
     };
     tb.innerHTML = rows.length ? `<table class="pv-table pv-table-sm">
-      <thead><tr><th>#</th><th>Proyecto</th><th>Gasto voladura (US$)</th><th>Kg/tal</th><th>FP (meta ${fmtNum(PV_META_FP,2)})</th><th>P80 mineral</th></tr></thead>
+      <thead><tr><th>#</th><th>Proyecto</th><th>Gasto voladura (US$)</th><th>Kg/tal</th><th>FP (meta ${fmtNum(PV_META_FP,2)})</th><th>P80 (plan 3.0)</th></tr></thead>
       <tbody>${rows.map((r,i)=>`<tr><td>${i+1}</td><td class="b">${escapeHtml(r.proj)}</td>
         <td><div class="pv-cellbar-v"><div class="pv-cellbar"><div style="width:${Math.max(1,r.gasto/maxG*100)}%"></div></div><b>$${fmtNum(r.gasto,0)}</b></div></td>
         <td>${r.kgTal==null?'—':fmtNum(r.kgTal,0)}</td>
@@ -7491,21 +7604,12 @@ function pvTile(container, { icon, title, short, unit, planVal, realVal, decimal
 // perforadora el Plan (que es de toda la flota) no es comparable: se muestra
 // solo el real de los equipos elegidos.
 function pvCuPerforacionProd(f){
-  const planRecsAvail = DATA.planEjec.filter(r=> r['Gasto en perforacion']!==null || r['Gasto en Voladura']!==null);
-  const { min:cuMin, max:cuMax } = dateMinMax(planRecsAvail.map(r=>r[DATE_COL.planEjec]).filter(isDateVal));
-  if (!cuMin || !cuMax) return null;
-  const ovFrom = f.dateFrom && f.dateFrom>cuMin ? f.dateFrom : cuMin;
-  const ovTo = f.dateTo && f.dateTo<cuMax ? f.dateTo : cuMax;
-  if (ovFrom > ovTo) return null;
-  const peOv = applyDateFilter(DATA.planEjec, DATE_COL.planEjec, ovFrom, ovTo);
-  const drillOv = applyCategoryFilter(applyDateFilter(DATA.drilling, DATE_COL.drilling, ovFrom, ovTo), 'Perforadora', f.equipo);
-  const tPlan = sumCol(peOv,'TON MINADO DIA (PLAN)').sum, tReal = sumCol(peOv,'TONELAJE MINADO MATERIAL INSITU DIA (EJECUTADO)').sum;
-  const porEquipo = f.equipo && f.equipo.size>0;
-  return {
-    plan: (!porEquipo && tPlan) ? sumCol(peOv,'Gasto en perforacion').sum/tPlan : null,
-    real: tReal ? sumCol(drillOv,'GASTO TOTAL PERFORACION (US$)').sum/tReal : null,
-    peOv, drillOv, porEquipo,
-  };
+  const peOv = applyDateFilter(DATA.planEjec, DATE_COL.planEjec, f.dateFrom, f.dateTo);
+  const drillOv = applyCategoryFilter(applyDateFilter(DATA.drilling, DATE_COL.drilling, f.dateFrom, f.dateTo), 'Perforadora', f.equipo);
+  const tReal = sumCol(peOv,'TONELAJE MINADO MATERIAL INSITU DIA (EJECUTADO)').sum;
+  if (!tReal) return null;
+  const porEquipo = !!(f.equipo && f.equipo.size>0);
+  return { plan: porEquipo ? null : PV_META_CU_PERF, real: sumCol(drillOv,'GASTO TOTAL PERFORACION (US$)').sum/tReal, peOv, drillOv, porEquipo };
 }
 
 function renderPerforacionPro({ f, peData, drillData, peRecs, drillRecs, idPrefix, kpiTopId }){
@@ -7520,7 +7624,9 @@ function renderPerforacionPro({ f, peData, drillData, peRecs, drillRecs, idPrefi
   kpiTop.innerHTML = '';
   const velPlan = avgNonZero(peRecs,'VELOC. PLAN (m/Hra)'), velEjec = avgNonZero(peRecs,'VELOC. EJEC (m/Hr)');
   let cu = null;
-  if (!peData.length){
+  if (!isProd){
+    renderPrecorteTiles({ f, peRecs, drillRecs, B, kpiTop });
+  } else if (!peData.length){
     kpiTop.innerHTML = `<div class="col-span-full text-sm text-slate-400 py-4 text-center">Hoja de plan no disponible.</div>`;
   } else {
     const metPlan = sumCol(peRecs,'METROS (PLAN)').sum, metEjec = sumCol(drillRecs,'Metros Perforados').sum;
@@ -7554,8 +7660,8 @@ function renderPerforacionPro({ f, peData, drillData, peRecs, drillRecs, idPrefi
         const Bcu = B;
         const peS = pvSplit(cu.peOv, DATE_COL.planEjec, Bcu), drS = pvSplit(cu.drillOv, DATE_COL.drilling, Bcu);
         cu.serieReal = peS.map((pe,i)=>{ const t = sumCol(pe,'TONELAJE MINADO MATERIAL INSITU DIA (EJECUTADO)').sum; return t ? sumCol(drS[i],'GASTO TOTAL PERFORACION (US$)').sum/t : null; });
-        cu.seriePlan = (cu.porEquipo || cu.soloReal) ? cu.serieReal.map(()=>null) : peS.map(pe=>{ const t = sumCol(pe,'TON MINADO DIA (PLAN)').sum; return t ? sumCol(pe,'Gasto en perforacion').sum/t : null; });
-        pvTile(kpiTop, { icon:'💵', title:'C.U. Perforación', short:'C.U Perfo.', unit:'US$/t', planVal:cu.plan, realVal:cu.real, decimals:3, goodDirection:'lower',
+        cu.seriePlan = cu.serieReal.map(v=> (cu.plan==null || v==null) ? null : cu.plan); // meta fija del Power BI
+        pvTile(kpiTop, { icon:'💵', title:'C.U. Perforación', short:'C.U Perfo.', unit:'US$/t', planVal:cu.plan, planLabel:'Meta', realVal:cu.real, decimals:3, goodDirection:'lower',
           note: cu.soloReal ? 'Fuera del rango con plan de costo del Excel: solo real.' : cu.porEquipo ? 'Con filtro de perforadora el plan de flota no es comparable: solo real de los equipos elegidos.' : '', spark: cu.serieReal });
       }
     } else if (drillData.length){
@@ -7563,7 +7669,7 @@ function renderPerforacionPro({ f, peData, drillData, peRecs, drillRecs, idPrefi
       const gS = pvSerieSum(drillRecs, DATE_COL.drilling, 'GASTO TOTAL PERFORACION (US$)', B), mS = pvSerieSum(drillRecs, DATE_COL.drilling, 'Metros Perforados', B);
       cu = { real: m ? g/m : null, plan:null, serieReal: gS.map((v,i)=> mS[i] ? v/mS[i] : null), seriePlan: B.keys.map(()=>null), porMetro:true };
       pvTile(kpiTop, { icon:'💵', title:'Costo de perforación por metro', short:'Costo / metro', unit:'US$/m', planVal:null, realVal:cu.real, decimals:2, goodDirection:'lower',
-        note:'Pre-corte no tiene Plan de costo en el Excel — solo valor real.', spark: cu.serieReal });
+        note:'Costo real del período (gasto de perforación pre-corte ÷ metros perforados).', spark: cu.serieReal });
     }
   }
 
@@ -7587,7 +7693,7 @@ function renderPerforacionPro({ f, peData, drillData, peRecs, drillRecs, idPrefi
   if (cGc){
     if (tGc) tGc.textContent = isProd ? 'Costo perforación US$/t' : 'Costo perforación US$/m';
     if (cu && cu.real!==null) ProChart.gauge(cGc, { value:cu.real, plan:cu.plan, goodDirection:'lower', fmt: v=> '$'+fmtNum(v, isProd?3:2),
-      note: isProd ? (cu.soloReal ? 'Fuera del rango con plan de costo: solo real' : 'Con filtro de equipo no hay plan comparable') : 'Pre-corte sin plan de costo en el Excel' });
+      note: isProd ? (cu.plan==null ? 'Con filtro de equipo: solo real de los equipos elegidos' : `Meta Power BI $${fmtNum(cu.plan,3)}/t`) : 'Real del período · gasto ÷ metros perforados' });
     else ProChart.empty(cGc, isProd ? pvVentanaCostoTxt() : 'Sin costo en el período');
   }
   const cGv = document.getElementById(`pv_${P}_gvel`);
@@ -7705,13 +7811,137 @@ ProChart.pairBars = function(canvas, { labels, a, b, aLabel, bLabel, rows }){
   canvas.onmousemove = null;
 };
 
+/* ---- ProChart (8): línea real (área) vs línea de plan punteada, con etiquetas ---- */
+(function(PC){
+  const NUMF = "Montserrat, Inter, sans-serif", TXTF = "Inter, sans-serif";
+  PC.lineVsPlan = function(canvas, { labels, real, plan, fmt, realLabel, planLabel }){
+    if (!labels || !labels.length || !real.some(v=>v!=null)) return PC.empty(canvas);
+    const parent = canvas.parentElement; const w = Math.max(parent.clientWidth||300,40), h = Math.max(parent.clientHeight||120,40), dpr = window.devicePixelRatio||1;
+    canvas.width = Math.round(w*dpr); canvas.height = Math.round(h*dpr); canvas.style.width = w+'px'; canvas.style.height = h+'px';
+    const ctx = canvas.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,w,h);
+    const p = PC.colors(), cR = '#3ECF8E', cP = '#6D6DF2';
+    const padL = 40, padR = 22, padT = 22, padB = 24, plotW = w-padL-padR, plotH = h-padT-padB;
+    let mx = 0; real.concat(plan).forEach(v=>{ if (v!=null && v>mx) mx = v; }); mx = mx*1.18 || 1;
+    const n = labels.length, X = i => padL + (n===1 ? plotW/2 : i*plotW/(n-1)), Y = v => padT + plotH - (v/mx)*plotH;
+    ctx.strokeStyle = p.grid; ctx.fillStyle = p.muted; ctx.font = `500 9px ${TXTF}`; ctx.textAlign='right'; ctx.textBaseline='middle';
+    for (let k=0;k<=3;k++){ const v = mx/1.18*k/3, y = Y(v); ctx.beginPath(); ctx.moveTo(padL, y+.5); ctx.lineTo(w-padR, y+.5); ctx.stroke(); ctx.fillText(v>=1000?(v/1000).toFixed(0)+'k':fmtNum(v,0), padL-5, y); }
+    const pts = real.map((v,i)=> v==null ? null : [X(i), Y(v)]);
+    // área real
+    const g = ctx.createLinearGradient(0,padT,0,padT+plotH); g.addColorStop(0,'rgba(62,207,142,.35)'); g.addColorStop(1,'rgba(62,207,142,0)');
+    const vp = pts.filter(Boolean); if (vp.length>1){ ctx.beginPath(); ctx.moveTo(vp[0][0], padT+plotH); vp.forEach(q=>ctx.lineTo(q[0],q[1])); ctx.lineTo(vp[vp.length-1][0], padT+plotH); ctx.closePath(); ctx.fillStyle = g; ctx.fill(); }
+    ctx.strokeStyle = cR; ctx.lineWidth = 2.2; ctx.beginPath(); let st=false; pts.forEach(q=>{ if(!q){st=false;return;} if(!st){ctx.moveTo(q[0],q[1]);st=true;} else ctx.lineTo(q[0],q[1]); }); ctx.stroke();
+    ctx.save(); ctx.setLineDash([3,4]); ctx.strokeStyle = cP; ctx.lineWidth = 2.2; ctx.beginPath(); st=false; plan.forEach((v,i)=>{ if(v==null){st=false;return;} if(!st){ctx.moveTo(X(i),Y(v));st=true;} else ctx.lineTo(X(i),Y(v)); }); ctx.stroke(); ctx.restore();
+    const step = n>16 ? Math.ceil(n/12) : 1;
+    pts.forEach((q,i)=>{ if(!q) return; ctx.fillStyle = cR; ctx.beginPath(); ctx.arc(q[0],q[1],3,0,Math.PI*2); ctx.fill();
+      if (i%step===0 || i===n-1){ ctx.fillStyle = p.text; ctx.font = `800 ${n>10?8.5:10}px ${NUMF}`; ctx.textAlign='center'; ctx.textBaseline='bottom'; ctx.fillText(fmt(real[i]), q[0], q[1]-6); } });
+    ctx.fillStyle = p.muted; ctx.font = `600 9px ${TXTF}`; ctx.textAlign='center'; ctx.textBaseline='top';
+    labels.forEach((l,i)=>{ if (i%step===0 || i===n-1) ctx.fillText(l, X(i), padT+plotH+6); });
+    const hits = labels.map((l,i)=>({ x:X(i)-plotW/Math.max(1,n-1)/2, y:padT, w:plotW/Math.max(1,n-1), h:plotH, html:`<b>${l}</b><br>${realLabel}: ${real[i]==null?'—':fmt(real[i])}<br>${planLabel}: ${plan[i]==null?'—':fmt(plan[i])}${(real[i]!=null&&plan[i])?`<br>Cumplimiento: ${fmtNum(real[i]/plan[i]*100,1)}%`:''}` }));
+    let tip = null;
+    canvas.onmousemove = e=>{ const r = canvas.getBoundingClientRect(), mx2 = e.clientX-r.left, my2 = e.clientY-r.top; const hh = hits.find(q=>mx2>=q.x&&mx2<=q.x+q.w&&my2>=q.y&&my2<=q.y+q.h);
+      tip = document.querySelector('.pv-tip'); if (!tip){ tip = document.createElement('div'); tip.className='pv-tip'; document.body.appendChild(tip); }
+      if (!hh){ tip.style.display='none'; return; } tip.innerHTML = hh.html; tip.style.display='block'; tip.style.left=(e.clientX+14)+'px'; tip.style.top=(e.clientY+14)+'px'; };
+    canvas.onmouseleave = ()=>{ const t = document.querySelector('.pv-tip'); if (t) t.style.display='none'; };
+  };
+})(ProChart);
+
+/* ---- Pre-corte: tarjetas iguales a la página "Pre-corte" del Power BI ----
+   Metros perforados · Calidad · Utilización · C.U perforación (US$/t) ·
+   Velocidad · C.U voladura (US$/t) · Kg explosivo/taladro (meta 10).
+   Definiciones de las medidas del Power BI: Utilización PC y Velocidad PC =
+   promedio de DrillingPC; C.U perforación PC = Gasto Perforación PC ÷
+   Tonelaje Minado; C.U voladura PC = Gasto Voladura PC ÷ Tonelaje Minado
+   (sin plan en el Excel ni en el Power BI). */
+// Promedio simple (incluye ceros), como AVERAGE() de las medidas PC del Power BI
+// ('Utilización PC', 'Disponibilidad Mecánica PC', 'Velocidad Perforación PC',
+// 'Kilos por Taladro PC'). Solo se usa en la página Pre-corte para que
+// muestre los mismos números que esa página del Power BI.
+const pvAvgPbi = (recs, col) => sumCol(recs, col).avg;
+const pvOeePc = recs => { const dm = pvAvgPbi(recs,'Disp. Mecánica'), ut = pvAvgPbi(recs,'Utilización'), cal = calidadPerforacion(recs); return (dm===null||ut===null||cal===null) ? null : dm*ut*cal/10000; };
+function pvBlastPcFiltrado(f){
+  let r = applyDateFilter(DATA.blastingPC, DATE_COL.blastingPC, f.dateFrom, f.dateTo);
+  if (f.proyecto && f.proyecto.size) r = applyCategoryFilter(r, 'PROYECTO', f.proyecto);
+  return r;
+}
+function renderPrecorteTiles({ f, peRecs, drillRecs, B, kpiTop }){
+  const blastPc = pvBlastPcFiltrado(f);
+  const peProd = applyDateFilter(DATA.planEjec, DATE_COL.planEjec, f.dateFrom, f.dateTo);
+  const tonS = pvSplit(peProd, DATE_COL.planEjec, B).map(rs=>sumCol(rs,'TONELAJE MINADO MATERIAL INSITU DIA (EJECUTADO)').sum);
+  const ton = sumCol(peProd,'TONELAJE MINADO MATERIAL INSITU DIA (EJECUTADO)').sum;
+  const dS = pvSplit(drillRecs, DATE_COL.drilling, B), bS = pvSplit(blastPc, DATE_COL.blastingPC, B);
+  pvTile(kpiTop, { icon:'📏', title:'Metros perforados', unit:'m', planVal: sumCol(peRecs,'METROS (PLAN)').sum || null, realVal: sumCol(drillRecs,'Metros Perforados').sum, decimals:0,
+    spark: dS.map(rs=>sumCol(rs,'Metros Perforados').sum) });
+  pvTile(kpiTop, { icon:'🎯', title:'Calidad de perforación (taladros sin reperforar)', short:'Calidad perforación', unit:'%', planVal:PV_META_CALIDAD_PERF, realVal:calidadPerforacion(drillRecs), decimals:1, planLabel:'Meta',
+    spark: dS.map(calidadPerforacion) });
+  pvTile(kpiTop, { icon:'⚙️', title:'Utilización', unit:'%', planVal:avgNonZero(peRecs,'UTILIZACION PLAN (%)'), realVal:pvAvgPbi(drillRecs,'Utilización'), decimals:1,
+    spark: dS.map(rs=>pvAvgPbi(rs,'Utilización')) });
+  pvTile(kpiTop, { icon:'💵', title:'C.U perforación pre-corte', short:'C.U perforación', unit:'US$/t', planVal:null, realVal: ton ? sumCol(drillRecs,'GASTO TOTAL PERFORACION (US$)').sum/ton : null, decimals:3, goodDirection:'lower',
+    note:'Gasto de perforación pre-corte ÷ TM minadas (igual que el Power BI)', spark: dS.map((rs,i)=> tonS[i] ? sumCol(rs,'GASTO TOTAL PERFORACION (US$)').sum/tonS[i] : null) });
+  pvTile(kpiTop, { icon:'🚀', title:'Velocidad', unit:'m/h', planVal:avgNonZero(peRecs,'VELOC. PLAN (m/Hra)'), realVal:pvAvgPbi(drillRecs,'Velocidad'), decimals:1,
+    spark: dS.map(rs=>pvAvgPbi(rs,'Velocidad')) });
+  pvTile(kpiTop, { icon:'💥', title:'C.U voladura pre-corte', short:'C.U voladura', unit:'US$/t', planVal:null, realVal: ton ? sumCol(blastPc,'GASTO DE EXPLOSIVO (US$)').sum/ton : null, decimals:3, goodDirection:'lower',
+    note:'Gasto de explosivo pre-corte ÷ TM minadas (igual que el Power BI)', spark: bS.map((rs,i)=> tonS[i] ? sumCol(rs,'GASTO DE EXPLOSIVO (US$)').sum/tonS[i] : null) });
+  if (DATA.blastingPC.length){
+    const kg = pvAvgPbi(blastPc,'KILOS POR TALADRO');
+    pvTile(kpiTop, { icon:'🧨', title:'Kg explosivo / taladro PC', short:'Kg explosivo / taladro', unit:'kg/tal', planVal:PV_META_KG_TALADRO_PC, realVal:kg, decimals:2, planLabel:'Meta',
+      note:'Meta 10 kg/tal de tu Power BI (referencia, sin semáforo)', spark: bS.map(rs=>pvAvgPbi(rs,'KILOS POR TALADRO')) });
+  }
+}
+
+/* ---- Pre-corte: Metros PC vs meta, matriz de desempeño, evolución y consumo de explosivo ---- */
+function renderPrecortePbi({ f, peRecs, drillRecs, B }){
+  const pal = ProChart.colors();
+  const lbls = B.keys.map(B.label);
+  const dS = pvSplit(drillRecs, DATE_COL.drilling, B), pS = pvSplit(peRecs, DATE_COL.planEjec, B);
+  const real = dS.map(rs=> rs.length ? sumCol(rs,'Metros Perforados').sum : null), plan = pS.map(rs=> rs.length ? sumCol(rs,'METROS (PLAN)').sum : null);
+  const cm = document.getElementById('pv_pc_metros_meta');
+  if (cm){ if (lbls.length) ProChart.lineVsPlan(cm, { labels:lbls, real, plan, fmt:v=>pvInt(v), realLabel:'Metros perforados PC', planLabel:'Plan metros PC' }); else ProChart.empty(cm); }
+  const ce = document.getElementById('pv_pc_evolucion');
+  if (ce){
+    const util = dS.map(rs=>pvAvgPbi(rs,'Utilización'));
+    if (lbls.length) ProChart.barLine(ce, { labels:lbls, bars:real, barColors: real.map(()=>'#4F7FD9'), barFmt:v=>pvInt(v), line:util, lineFmt:v=>fmtNum(v,1)+'%', barLabel:'Metros perforados PC', lineLabel:'Utilización PC' });
+    else ProChart.empty(ce);
+  }
+  // Matriz de desempeño por perforadora (D.M, Utilización, Calidad, OEE, Velocidad)
+  const mb = document.getElementById('pv_pc_matriz');
+  if (mb){
+    const pl = { dm:avgNonZero(peRecs,'D.M. PLAN (%)'), ut:avgNonZero(peRecs,'UTILIZACION PLAN (%)'), vel:avgNonZero(peRecs,'VELOC. PLAN (m/Hra)') };
+    pl.oee = (pl.dm && pl.ut) ? pl.dm*pl.ut*PV_META_CALIDAD_PERF/10000 : null;
+    const ic = (v, plan) => { if (v===null || !plan) return '<i class="pv-ic"></i>'; const st = semaforoStatus(deviation(plan, v),'higher');
+      return st==='green' ? '<i class="pv-ic g" title="En plan">●</i>' : st==='orange' ? '<i class="pv-ic o" title="Atención">▲</i>' : '<i class="pv-ic r" title="Alerta">◆</i>'; };
+    const cel = (v, plan, dec, suf) => `<td>${ic(v,plan)}<b>${v===null?'—':fmtNum(v,dec)+suf}</b></td>`;
+    const filas = distinctValues(drillRecs,'Perforadora').map(eq=>{ const rs = drillRecs.filter(r=>String(r['Perforadora']||'').trim()===eq);
+      const dm = pvAvgPbi(rs,'Disp. Mecánica'), ut = pvAvgPbi(rs,'Utilización'), cal = calidadPerforacion(rs);
+      return { eq, dm, ut, cal, oee: (dm!==null && ut!==null && cal!==null) ? dm*ut*cal/10000 : null, vel: pvAvgPbi(rs,'Velocidad'), m: sumCol(rs,'Metros Perforados').sum }; })
+      .filter(x=>x.m>0).sort((a,b)=>b.m-a.m);
+    mb.innerHTML = filas.length ? `<table class="pv-table pv-table-sm pv-pc-mtx"><thead><tr><th>Perforadora</th><th>D.M PC</th><th>Ut. PC</th><th>Calidad</th><th>OEE PC</th><th>Velocidad PC</th></tr></thead>
+      <tbody>${filas.map(x=>`<tr><td class="b">${escapeHtml(x.eq)}</td>${cel(x.dm,pl.dm,1,' %')}${cel(x.ut,pl.ut,1,' %')}${cel(x.cal,PV_META_CALIDAD_PERF,1,' %')}${cel(x.oee,pl.oee,1,' %')}${cel(x.vel,pl.vel,2,'')}</td></tr>`).join('')}</tbody></table>
+      <p class="pv-card-sub" style="white-space:normal;margin-top:6px">Plan: D.M ${pl.dm?fmtNum(pl.dm,1)+'%':'—'} · Util. ${pl.ut?fmtNum(pl.ut,1)+'%':'—'} · Calidad ${fmtNum(PV_META_CALIDAD_PERF,0)}% · Velocidad ${pl.vel?fmtNum(pl.vel,1)+' m/h':'—'} · OEE = D.M × Util. × Calidad</p>`
+      : '<p class="text-xs text-center py-6" style="color:var(--pv-faint)">Sin registros de perforadoras en el período.</p>';
+  }
+  // Consumo de explosivo PC (igual que la medida 'Consumo Accesorio PC' del Power BI)
+  const blastPc = pvBlastPcFiltrado(f);
+  const items = [
+    { label:'Cordón detonante', unit:'m', value: sumCol(blastPc,'CORDON DETONANTE (mts)').sum, color:'#3ECF8E' },
+    { label:'Enaline', unit:'kg', value: sumCol(blastPc,'ENALINE (KG)').sum, color:'#F2D22E' },
+    { label:'Detonador electrónico', unit:'und', value: sumCol(blastPc,'ELECTRÓNICO').sum, color:'#5B7BF0' },
+  ].filter(x=>x.value>0);
+  const cx = document.getElementById('pv_pc_explosivo');
+  if (cx) ProChart.donutPct(cx, { items: items.map(x=>({ ...x, tip:`${pvInt(x.value)} ${x.unit}` })), centerLabel:'', centerSub:'' });
+  const tx = document.getElementById('pv_pc_explosivo_tabla');
+  if (tx){ const tot = items.reduce((a,x)=>a+x.value,0);
+    tx.innerHTML = tot ? `<table class="pv-table pv-table-sm"><tbody>${items.map(x=>`<tr title="${x.label}: ${pvInt(x.value)} ${x.unit}"><td class="b l"><i class="pv-swatch" style="background:${x.color}"></i>${x.label}</td><td>${pvInt(x.value)} ${x.unit}</td><td><b>${fmtNum(x.value/tot*100,1)}%</b></td></tr>`).join('')}</tbody></table>`
+      : '<p class="text-xs text-center py-4" style="color:var(--pv-faint)">Sin consumo en el período.</p>'; }
+}
+
 function renderPrecorteExtras({ f, peRecs, drillRecs }){
   const pal = ProChart.colors();
   const B = pvBuckets(peRecs, drillRecs);
-  const blastPc = applyDateFilter(DATA.blastingPC, DATE_COL.blastingPC, f.dateFrom, f.dateTo);
+  const blastPc = pvBlastPcFiltrado(f);
+  renderPrecortePbi({ f, peRecs, drillRecs, B });
 
-  // ---------- Kg explosivo / taladro (misma métrica que Voladura Pre-corte: avgNonZero de KILOS POR TALADRO)
-  const kpiTop = document.getElementById('kpi_perforacion_pc_top');
+  // (Kg explosivo / taladro ahora va en renderPrecorteTiles)
+  const kpiTop = null;
   if (kpiTop && DATA.blastingPC.length){
     pvTile(kpiTop, { icon:'💥', title:'Kg de explosivo por taladro (pre-corte)', short:'Kg / taladro', unit:'kg/tal', planVal:null, realVal:avgNonZero(blastPc,'KILOS POR TALADRO'), decimals:2,
       note:`Meta de tu Power BI: ${fmtNum(PV_META_KG_TALADRO_PC,2)} kg/tal (referencia, sin semáforo)`, spark: pvSerieAvg(blastPc, DATE_COL.blastingPC, 'KILOS POR TALADRO', B) });
@@ -7722,8 +7952,8 @@ function renderPrecorteExtras({ f, peRecs, drillRecs }){
   // ---------- OEE — Pre-corte (Disp. mecánica × Utilización × Calidad)
   const oeeBox = document.getElementById('pv_perf_pc_oeepc');
   if (oeeBox){
-    const dm = avgNonZero(drillRecs,'Disp. Mecánica'), ut = avgNonZero(drillRecs,'Utilización'), cal = calidadPerforacion(drillRecs);
-    const oee = oeeClasico(drillRecs, false); // misma función que la Matriz de desempeño de Pre-corte
+    const dm = pvAvgPbi(drillRecs,'Disp. Mecánica'), ut = pvAvgPbi(drillRecs,'Utilización'), cal = calidadPerforacion(drillRecs);
+    const oee = pvOeePc(drillRecs); // igual que la medida 'OEE PC' del Power BI
     const bar = (lab, v, col) => `<div class="pv-pbar-group"><p>${lab} <span style="color:${col}">${v===null?'—':fmtNum(v,1)+'%'}</span></p><div class="pv-pbar"><div class="pv-pbar-track"><div class="pv-pbar-fill" style="width:${v===null?0:Math.max(1,Math.min(100,v))}%;background:${col}"></div></div></div></div>`;
     oeeBox.innerHTML = `
       <div class="pv-oee">
@@ -7741,9 +7971,10 @@ function renderPrecorteExtras({ f, peRecs, drillRecs }){
   const tc = document.getElementById('pv_perf_pc_trabajo');
   if (tk){
     const proyectos = distinctValues(blastPc, 'PROYECTO').length;
-    const item = (v, lab) => `<div class="pv-mini"><b>${v}</b><span>${lab}</span></div>`;
-    tk.innerHTML = item(pvInt(sumCol(drillRecs,'Metros Perforados').sum)+' m','Metros perforados') + item(pvInt(sumCol(drillRecs,'Taladros Perforados').sum),'Taladros perforados')
-      + item(DATA.blastingPC.length ? pvInt(sumCol(blastPc,'TALADROS PRECORTE').sum) : '—','Taladros cargados') + item(DATA.blastingPC.length ? pvInt(sumCol(blastPc,'TOTAL EXPLOSIVO (Kg)').sum)+' kg' : '—','Explosivo cargado')
+    const item = (v, lab) => `<div class="pv-mini" title="${lab}: ${v}"><b>${v}</b><span>${lab}</span></div>`;
+    const kc = v => (v===null||v===undefined||isNaN(v)) ? '—' : (Math.abs(v)>=10000 ? fmtNum(v/1000,1)+'K' : pvInt(v));
+    tk.innerHTML = item(kc(sumCol(drillRecs,'Metros Perforados').sum)+' m','Metros perforados') + item(pvInt(sumCol(drillRecs,'Taladros Perforados').sum),'Taladros perforados')
+      + item(DATA.blastingPC.length ? pvInt(sumCol(blastPc,'TALADROS PRECORTE').sum) : '—','Taladros cargados') + item(DATA.blastingPC.length ? kc(sumCol(blastPc,'TOTAL EXPLOSIVO (Kg)').sum)+' kg' : '—','Explosivo cargado')
       + item(DATA.blastingPC.length ? pvInt(proyectos) : '—','Proyectos pre-corte');
   }
   if (tc){
@@ -7763,7 +7994,7 @@ function renderPrecorteExtras({ f, peRecs, drillRecs }){
     if (!tot){ hb.innerHTML = '<p class="text-xs text-center py-6" style="color:var(--pv-faint)">Sin horas registradas en el período.</p>'; }
     else {
       const segs = [['Operativas',oper,'#2F5D95'],['Demora operativa',dOp,'#F2B90F'],['Demora mecánica',dMec,'#E5484D'],['No operativas',dNo,'#8B7CF6']];
-      const dm = avgNonZero(drillRecs,'Disp. Mecánica'), ut = avgNonZero(drillRecs,'Utilización'), oee = oeeClasico(drillRecs,false);
+      const dm = pvAvgPbi(drillRecs,'Disp. Mecánica'), ut = pvAvgPbi(drillRecs,'Utilización'), oee = pvOeePc(drillRecs); // igual que el Power BI
       hb.innerHTML = `
         <div class="pv-stack">${segs.map(([l,v,c])=>`<div title="${l}: ${pvInt(v)} h (${fmtNum(v/tot*100,1)}%)" style="width:${v/tot*100}%;background:${c}"></div>`).join('')}</div>
         <div class="pv-stack-leg">${segs.map(([l,v,c])=>`<span><i style="background:${c}"></i>${l} <b>${pvInt(v)} h</b> (${fmtNum(v/tot*100,1)}%)</span>`).join('')}</div>
@@ -8519,26 +8750,25 @@ function renderTabControl(){
     // "Gasto en Voladura"), así que Plan y Real se calculan en LA MISMA ventana
     // para que la comparación sea justa (no se compara todo el año contra un
     // plan parcial).
-    const planRecsAvailCtrl = DATA.planEjec.filter(r=> r['Gasto en perforacion']!==null || r['Gasto en Voladura']!==null);
-    const {min:cuMin, max:cuMax} = dateMinMax(planRecsAvailCtrl.map(r=>r[DATE_COL.planEjec]).filter(isDateVal));
-    if (cuMin && cuMax){
-      const ovFrom = f.dateFrom && f.dateFrom>cuMin ? f.dateFrom : cuMin;
-      const ovTo = f.dateTo && f.dateTo<cuMax ? f.dateTo : cuMax;
-      if (ovFrom <= ovTo){
+    // 2026-12-04: igual que el Power BI — real de todo el período, metas fijas
+    // (PV_META_CU_VOL / PV_META_CU_PERF). Antes se recortaba a la ventana con
+    // "Gasto en ..." del Excel y en 2026 solo salía enero–febrero.
+    {
+      const ovFrom = f.dateFrom, ovTo = f.dateTo;
+      {
         const peOv = applyDateFilter(DATA.planEjec, DATE_COL.planEjec, ovFrom, ovTo);
         const drillOv = applyDateFilter(DATA.drilling, DATE_COL.drilling, ovFrom, ovTo);
         const blastOv = applyDateFilter(DATA.blasting, DATE_COL.blasting, ovFrom, ovTo);
         const tonMinPlanOv = sumCol(peOv,'TON MINADO DIA (PLAN)').sum;
         const tonMinRealOv = sumCol(peOv,'TONELAJE MINADO MATERIAL INSITU DIA (EJECUTADO)').sum;
-        const cuVolPlan = tonMinPlanOv ? sumCol(peOv,'Gasto en Voladura').sum / tonMinPlanOv : null;
+        const cuVolPlan = PV_META_CU_VOL;
         const cuVolReal = tonMinRealOv ? sumCol(blastOv,'GASTO DE EXPLOSIVO (US$)').sum / tonMinRealOv : null;
         // Comparación (Modo Comparación) — misma lógica de ventana superpuesta,
         // pero contra el rango de comparación en vez del rango principal.
         let cuVolCompareVal, cuPerfCompareVal;
-        if (compareOn && f.compareDateFrom<=cuMax && f.compareDateTo>=cuMin){
-          const ovFromCmp = f.compareDateFrom>cuMin ? f.compareDateFrom : cuMin;
-          const ovToCmp = f.compareDateTo<cuMax ? f.compareDateTo : cuMax;
-          if (ovFromCmp <= ovToCmp){
+        if (compareOn && f.compareDateFrom && f.compareDateTo){
+          const ovFromCmp = f.compareDateFrom, ovToCmp = f.compareDateTo;
+          {
             const peOvCmp = applyDateFilter(DATA.planEjec, DATE_COL.planEjec, ovFromCmp, ovToCmp);
             const blastOvCmp = applyDateFilter(DATA.blasting, DATE_COL.blasting, ovFromCmp, ovToCmp);
             const drillOvCmp = applyDateFilter(DATA.drilling, DATE_COL.drilling, ovFromCmp, ovToCmp);
@@ -8550,7 +8780,7 @@ function renderTabControl(){
         cumplimientoResumen.push(renderTargetCard(targetCardsContainer, { icon:'💰', title:'C.U. Voladura', unit:'US$/t', planVal:cuVolPlan, realVal:cuVolReal, decimals:3, goodDirection:'lower',
           compareVal: cuVolCompareVal, compareLabel: compareLabelTxt }));
 
-        const cuPerfPlan = tonMinPlanOv ? sumCol(peOv,'Gasto en perforacion').sum / tonMinPlanOv : null;
+        const cuPerfPlan = PV_META_CU_PERF;
         const cuPerfReal = tonMinRealOv ? sumCol(drillOv,'GASTO TOTAL PERFORACION (US$)').sum / tonMinRealOv : null;
         cumplimientoResumen.push(renderTargetCard(targetCardsContainer, { icon:'💵', title:'C.U. Perforación', unit:'US$/t', planVal:cuPerfPlan, realVal:cuPerfReal, decimals:3, goodDirection:'lower',
           compareVal: cuPerfCompareVal, compareLabel: compareLabelTxt }));
@@ -9253,7 +9483,11 @@ function renderTabFrag(){
           </div>
         </div>`;
     };
-    percentilesContainer.innerHTML = trackHtml('Mineral', fragMineralTab, 3) + trackHtml('Desmonte', fragDesmonteTab, 8);
+    // Como el Power BI: sin filtro de Material, una sola fila con todo el material.
+    const ms = f.material && f.material.size ? [...f.material].map(m=>String(m).trim().toUpperCase()) : [];
+    percentilesContainer.innerHTML = !ms.length || (ms.includes('M') && ms.includes('D'))
+      ? trackHtml('Todo el material', recs, 3)
+      : ms.every(m=>m==='D') ? trackHtml('Desmonte', fragDesmonteTab, 8) : trackHtml('Mineral', fragMineralTab, 3);
   }
 
   // Chart P80 vs Target por Fase — Mineral y Desmonte lado a lado (cada uno
@@ -10412,7 +10646,7 @@ function renderDesempenoOperadores(actividades){
     if (!op || typeof dif!=='number' || dif<0 || dif>200) return;
     const st = getOp(op);
     st.horasTotal += dif;
-    const turno = String(r['Turno']||'').trim();
+    const turno = String(r['Turno']||'').trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^./, c=>c.toUpperCase()); // "Día" → "Dia"
     if (turno){
       if (!st.turnos[turno]) st.turnos[turno] = { horasTotal:0, horasPerf:0 };
       st.turnos[turno].horasTotal += dif;
@@ -10716,8 +10950,8 @@ function renderTabCostos(){
 
   // Costo Plan vs Ejecutado — solo disponible en el Excel para el rango en que
   // "Gasto en perforacion"/"Gasto en Voladura" (Plan, US$) tienen datos.
-  const planRecsAvail = DATA.planEjec.filter(r=> r['Gasto en perforacion']!==null || r['Gasto en Voladura']!==null);
-  const {min:pmin, max:pmax} = dateMinMax(planRecsAvail.map(r=>r[DATE_COL.planEjec]).filter(isDateVal));
+  // 2026-12-04: presupuesto = metas del Power BI × tonelaje plan, todo el período.
+  const { min:pmin, max:pmax } = dateMinMax(DATA.planEjec.map(r=>r[DATE_COL.planEjec]).filter(isDateVal));
   let costoPlanCard = null;
   if (pmin && pmax){
     const overlapFrom = f.dateFrom && f.dateFrom>pmin ? f.dateFrom : pmin;
@@ -10726,11 +10960,11 @@ function renderTabCostos(){
       const peOverlap = applyDateFilter(DATA.planEjec, DATE_COL.planEjec, overlapFrom, overlapTo);
       const drillOverlap = applyDateFilter(DATA.drilling, DATE_COL.drilling, overlapFrom, overlapTo);
       const blastOverlap = applyDateFilter(DATA.blasting, DATE_COL.blasting, overlapFrom, overlapTo);
-      const planCost = sumCol(peOverlap,'Gasto en perforacion').sum + sumCol(peOverlap,'Gasto en Voladura').sum;
+      const planCost = (PV_META_CU_PERF + PV_META_CU_VOL) * sumCol(peOverlap,'TON MINADO DIA (PLAN)').sum;
       const ejecCost = sumCol(drillOverlap,'GASTO TOTAL PERFORACION (US$)').sum + sumCol(blastOverlap,'GASTO DE EXPLOSIVO (US$)').sum;
       const overlapMonths = continuousMonths(overlapFrom, overlapTo);
       renderKpiCard(kpiTop, { title:'Costo Plan vs Ejecutado', planVal:planCost, ejecVal:ejecCost, decimals:0, suffix:' US$', goodDirection:'lower',
-        note: `Plan de costo (USD) disponible en el Excel solo del ${fmtDate(pmin)} al ${fmtDate(pmax)} (Producción). Esta tarjeta usa únicamente esa ventana.`,
+        note: `Presupuesto = metas del Power BI (${fmtNum(PV_META_CU_PERF,3)} + ${fmtNum(PV_META_CU_VOL,3)} US$/t) × tonelaje plan.`,
         months: overlapMonths, series: overlapMonths.map(m=>
           monthlySum(drillOverlap, DATE_COL.drilling, 'GASTO TOTAL PERFORACION (US$)', [m])[0] +
           monthlySum(blastOverlap, DATE_COL.blasting, 'GASTO DE EXPLOSIVO (US$)', [m])[0]) });
@@ -10791,7 +11025,7 @@ function renderTabCostos(){
     const peOv = applyDateFilter(DATA.planEjec, DATE_COL.planEjec, overlapFrom, overlapTo);
     const drillOv = applyDateFilter(DATA.drilling, DATE_COL.drilling, overlapFrom, overlapTo);
     const blastOv = applyDateFilter(DATA.blasting, DATE_COL.blasting, overlapFrom, overlapTo);
-    const planPerf = sumCol(peOv,'Gasto en perforacion').sum, planVol = sumCol(peOv,'Gasto en Voladura').sum;
+    const tonPlanOv = sumCol(peOv,'TON MINADO DIA (PLAN)').sum, planPerf = PV_META_CU_PERF*tonPlanOv, planVol = PV_META_CU_VOL*tonPlanOv;
     const ejecPerf = sumCol(drillOv,'GASTO TOTAL PERFORACION (US$)').sum, ejecVol = sumCol(blastOv,'GASTO DE EXPLOSIVO (US$)').sum;
     MiniChart.waterfall(wfCanvas, {
       colors: c, formatTooltip: v=>fmtNum(v)+' US$',
